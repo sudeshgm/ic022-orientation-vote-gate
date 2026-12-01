@@ -15,10 +15,10 @@ ViewSpatial-Bench `ViewSpatial-Bench.json` (answer field dropped at parse) and `
 ## 0. Code (every session)
 ```
 git clone --branch cpu-agent https://github.com/sudeshgm/ic022-orientation-vote-gate.git /kaggle/temp/ic022_repo
-cd /kaggle/temp/ic022_repo && git checkout <pipeline commit>
+cd /kaggle/temp/ic022_repo && git checkout 55c933067042284ed96a7900659b73b332cf1a5d
 ```
-`<pipeline commit>` is the commit that adds this file (or any later commit that leaves `ic022c/PREREG.md`,
-`ic022c/INPUTS.sha256` and the files it lists unchanged). The script refuses to start if any file listed in
+`55c933067042284ed96a7900659b73b332cf1a5d` is the pipeline commit (any later commit that leaves `ic022c/PREREG.md`,
+`ic022c/INPUTS.sha256` and the files it lists unchanged also works). The script refuses to start if any file listed in
 `ic022c/INPUTS.sha256` differs.
 
 ## 1. Smoke run and gate G0 (label-free)
