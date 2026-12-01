@@ -1,0 +1,84 @@
+{
+  "purpose": "Map each 3DSRBench question to the reasoning category of released SymPL (commit 384c75d0219dfaaf33280e01ebe5f0d2e19eeed3), passed as run_sympl(..., reasoning_category=...). This replaces SymPL's VLM-based category detector (select_category_from_question), which rejected the 3DSRBench wording in IC022. Inputs are the question text and the benchmark category only; the answer is never used.",
+  "sympl_categories_defined_by_released_code": [
+    "visibility",
+    "left_right",
+    "facing",
+    "closer",
+    "above_below",
+    "front_behind"
+  ],
+  "rules": [
+    {
+      "id": "R1_facing",
+      "benchmark_category": "multi_object_facing",
+      "pattern": "Which object is the .+? facing towards, the .+? or the .+?\\?",
+      "sympl_category": "facing",
+      "note": "SymPL's own facing template ('Which object is the dog facing towards, the woods or the frisbee?'); SymPL returns the chosen object's name."
+    },
+    {
+      "id": "R2_view_camera",
+      "benchmark_category": "orientation_viewpoint",
+      "pattern": "Which side of the .+? is facing the camera\\?",
+      "sympl_category": null,
+      "note": "No released SymPL category answers which side of an object faces the camera."
+    },
+    {
+      "id": "R3_view_object",
+      "benchmark_category": "multi_object_viewpoint_towards_object",
+      "pattern": "Which side of the .+? is facing the .+?\\?",
+      "sympl_category": null,
+      "note": "No released SymPL category answers which side of an object faces another object (four-way side)."
+    },
+    {
+      "id": "R4_left_right",
+      "benchmark_category": "orientation_on_the_left",
+      "pattern": "If I stand at the .+?'s position facing where it is facing, is the .+? on the left or right of me\\?",
+      "sympl_category": "left_right",
+      "note": "SymPL's own left_right template; with one non-reference object SymPL returns 'Left' or 'Right'."
+    },
+    {
+      "id": "R5_front_behind",
+      "benchmark_category": "orientation_in_front_of",
+      "pattern": "If I stand at the .+?'s position facing where it is facing, is the .+? in front of me or behind me\\?",
+      "sympl_category": "front_behind",
+      "note": "Released symbolic_layout_prompting needs two non-reference objects for front_behind; with one target it returns 'fail'. IC022 wording only; not part of the IC022b slice."
+    },
+    {
+      "id": "R6_parallel",
+      "benchmark_category": "multi_object_parallel",
+      "pattern": "orientations of the .+? and the .+?, parallel of perpendicular to each other\\?",
+      "sympl_category": null,
+      "note": "No released SymPL category compares the orientations of two objects."
+    },
+    {
+      "id": "R6g_parallel_group",
+      "benchmark_category": "multi_object_parallel",
+      "pattern": "orientations of the [^,]+?, parallel of perpendicular to each other\\?",
+      "sympl_category": null,
+      "note": "Group wording (one plural noun, no named pair); outside the IC022b slice (section 2)."
+    },
+    {
+      "id": "R7_same_direction",
+      "benchmark_category": "multi_object_same_direction",
+      "pattern": "Are the .+? and the .+? facing same or similar directions, or very different directions\\?",
+      "sympl_category": null,
+      "note": "No released SymPL category compares the orientations of two objects."
+    },
+    {
+      "id": "R7g_same_direction_group",
+      "benchmark_category": "multi_object_same_direction",
+      "pattern": "Are the .+? all facing same or similar directions, or very different directions\\?",
+      "sympl_category": null,
+      "note": "Group wording (one plural noun, no named pair); outside the IC022b slice (section 2)."
+    }
+  ],
+  "rule_order": "first matching rule decides; R2 precedes R3 because R3's pattern also matches the camera wording; R6 precedes R6g and R7 precedes R7g",
+  "unsupported_output": "fail : no SymPL reasoning category for this question type (sympl_mapping.json); SymPL not run",
+  "answer_parsing": {
+    "fail": "an output starting with 'fail' (any case) is unparseable",
+    "left_right": "'Left' or 'Right' (whole output, any case) gives the option containing that word",
+    "facing": "the returned object name and each option are lower-cased and reduced to words [a-z0-9]; an option matches if the two word strings are equal or one occurs inside the other as whole words; exactly one match (or exactly one exact match among several) gives that option, otherwise unparseable",
+    "other": "unparseable"
+  }
+}
