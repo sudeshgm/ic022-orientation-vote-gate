@@ -5,7 +5,7 @@ import os
 import pytest
 
 from ic022 import constants as C
-from ic022.analysis import score_core
+from ic022.analysis import results_markdown, score_core
 from ic022.data import load_split
 from ic022.decision import GO, INC_INVALID, KILL
 from ic022.tuning import tune
@@ -82,6 +82,10 @@ def test_go_scenario():
     assert res["reported"]["gated_accuracy_after_query"] == 100.0
     assert res["reported"]["gated_accuracy_before_query"] == 0.0
     assert res["accuracy"]["B2a"] == res["accuracy"]["B3"]
+    assert res["secondary_v7_waived"]["outcome"] == GO
+    assert res["reported"]["vlm_use_rate_per_arm"]["UGA"]["all"] == res["C"]
+    md = results_markdown(res)
+    assert "Primary outcome" in md and "Secondary outcome" in md
 
 
 def test_kill_when_query_does_not_help():
@@ -93,6 +97,7 @@ def test_kill_when_query_does_not_help():
 def test_v7_fails_when_sympl_never_parses():
     _, res = run(*build(query_helps=True, b2_raw="fail : x"))
     assert res["validity"]["V7"]["pass"] is False and res["outcome"] == INC_INVALID
+    assert res["secondary_v7_waived"]["outcome"] == GO     # only V7 waived; B2a / B2b stay binding
 
 
 def test_v3_missing_test_item_and_missing_b2():

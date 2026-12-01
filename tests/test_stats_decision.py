@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 
 from ic022 import constants as C
-from ic022.decision import GO, INC_INVALID, INC_NOISE, KILL, decide
+from ic022.decision import GO, INC_INVALID, INC_NOISE, KILL, decide, decide_secondary
 from ic022.stats import accuracy, bootstrap_diff, call_rate
 
 
@@ -65,3 +65,12 @@ def test_kill_by_margin_and_by_call_rate():
 
 def test_invalid_takes_precedence_over_go():
     assert decide(_valid(V5=True), 30.0, 0.0, 20.0)[0] == INC_INVALID
+
+
+def test_secondary_waives_only_v7():
+    assert decide_secondary(_valid(V7=True), 6.0, 30.0, 1.0)[0] == GO
+    assert decide_secondary(_valid(V7=True), 2.0, 30.0, -1.0)[0] == KILL
+    assert decide_secondary(_valid(V7=True), 6.0, 30.0, -1.0)[0] == INC_NOISE
+    out, clause = decide_secondary(_valid(V7=True, V4=True), 6.0, 30.0, 1.0)
+    assert out == INC_INVALID and "V4" in clause and "V7" not in clause
+    assert decide(_valid(V7=True), 6.0, 30.0, 1.0)[0] == INC_INVALID

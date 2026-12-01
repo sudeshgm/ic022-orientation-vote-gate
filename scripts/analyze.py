@@ -40,7 +40,7 @@ def main(argv=None):
         out = run_tune(paths)
     else:
         res = run_score(paths)
-        out = {k: res[k] for k in ("outcome", "clause", "M", "C", "arm_star", "arm_star_accuracy", "uga_accuracy",
+        out = {k: res[k] for k in ("outcome", "clause", "secondary_v7_waived", "M", "C", "arm_star", "arm_star_accuracy", "uga_accuracy",
                                    "ci95_uga_minus_arm_star")}
     print(json.dumps(out, indent=2, sort_keys=True, default=str))
     return 0

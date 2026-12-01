@@ -21,3 +21,9 @@ def decide(validity, M, C_rate, ci_low):
     if bars:
         return INC_NOISE, "INCONCLUSIVE (noise): all checks pass, M >= +5.0, C <= 40.0%, but that lower end is <= 0"
     return KILL, "KILL: all checks pass and (M < +5.0 or C > 40.0%)"
+
+
+def decide_secondary(validity, M, C_rate, ci_low, waived=("V7",)):
+    """PREREG_ADDENDA A4: section 10 unchanged with only the listed checks waived (declared deviation)."""
+    kept = {k: v for k, v in validity.items() if k not in waived}
+    return decide(kept, M, C_rate, ci_low)
