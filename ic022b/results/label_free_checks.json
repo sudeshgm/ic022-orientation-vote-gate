@@ -1,0 +1,122 @@
+{
+  "G0": {
+    "pass": true,
+    "recorded": {
+      "min": 10,
+      "n": 20,
+      "parseable": 20,
+      "pass": true,
+      "required_n": 20
+    },
+    "recount": {
+      "min": 10,
+      "n": 20,
+      "parseable": 20,
+      "pass": true,
+      "required_n": 20
+    }
+  },
+  "V1": {
+    "inputs_ok": true,
+    "missing_images": 0,
+    "pass": true
+  },
+  "V4": {
+    "expert_ok": 545,
+    "fraction": 1.0,
+    "pass": true
+  },
+  "V5": {
+    "expert_ok": 545,
+    "fraction": 0.43119266055045874,
+    "non_unanimous": 235,
+    "pass": true
+  },
+  "V6": {
+    "compared": 10,
+    "identical": 10,
+    "ids": [
+      "B5G9CXH2",
+      "6BZG6APJ",
+      "HA2G8EWU",
+      "NOKX4BG7",
+      "V7EHTLC3",
+      "BZ562963",
+      "OZYR6ZL3",
+      "8NFF09SX",
+      "JEQKL2K5",
+      "Z3GFVFGE"
+    ],
+    "pass": true
+  },
+  "V7": {
+    "facing_test_items": 140,
+    "fraction": 0.9571428571428572,
+    "parseable": 134,
+    "pass": true
+  },
+  "V8": {
+    "all_complete": true,
+    "pass": true,
+    "shard_sessions": 1,
+    "smoke_sessions": 1,
+    "t4_hours": 1.5692126186026467
+  },
+  "all_items_present": true,
+  "cache_sha256": {
+    "perception.jsonl": "1829192486c463162dcded619cf9919141528dcd7f0a427cf310ad8852d562c8",
+    "run_meta.json": "f55c1cbcdaa95a8fd3c77aa5194c15424db49f60bbbae3b6d5b2b6902d4219cf",
+    "smoke_perception.jsonl": "c62beea7f3f52239af173bfd751d3a4baa96de4c02431184c8ed55d9bc45cb4b",
+    "smoke_run_meta.json": "5712488f6b68ae1b96d06a48d425d4f970a4c67900d92d94e4e688458b15b7f1"
+  },
+  "cache_sha256_ok": true,
+  "inputs": {
+    "counts_ok": true,
+    "files": {
+      "image_overlap_ids.csv": {
+        "got": "1de8a32d9bc9c8f36964982138eb79bbdaa5e306bf788818ac8b8cdc0332cf7a",
+        "want": "1de8a32d9bc9c8f36964982138eb79bbdaa5e306bf788818ac8b8cdc0332cf7a"
+      },
+      "prompts.json": {
+        "got": "e7e6340929c97f1328f21b8ad214288a8800e5b69b020b16fe68c9b71b383219",
+        "want": "e7e6340929c97f1328f21b8ad214288a8800e5b69b020b16fe68c9b71b383219"
+      },
+      "split.csv": {
+        "got": "eb766713c52b73b4c0e683162e36208f0777780a73f88493a71fdc6e34ce8ff0",
+        "want": "eb766713c52b73b4c0e683162e36208f0777780a73f88493a71fdc6e34ce8ff0"
+      },
+      "sympl_mapping.json": {
+        "got": "4acbf2fd39e16bb4c0422b29c8e354e0b903c7e998b5d1d9b80199f431d551f4",
+        "want": "4acbf2fd39e16bb4c0422b29c8e354e0b903c7e998b5d1d9b80199f431d551f4"
+      }
+    },
+    "files_ok": true,
+    "n_dev": 140,
+    "n_test": 545,
+    "n_total": 685,
+    "ok": true,
+    "parquet_sha256": "e304521774dacfa9ed61a07af859f9997cff9265409c9a8d03da5f89bb0a217c",
+    "parquet_sha_ok": true,
+    "per_category": {
+      "multi_object_facing": {
+        "dev": 35,
+        "test": 140
+      },
+      "multi_object_parallel": {
+        "dev": 35,
+        "test": 136
+      },
+      "multi_object_same_direction": {
+        "dev": 35,
+        "test": 129
+      },
+      "multi_object_viewpoint_towards_object": {
+        "dev": 35,
+        "test": 140
+      }
+    }
+  },
+  "label_free_pass": true,
+  "prereg_ok": true,
+  "records": 685
+}
