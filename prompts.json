@@ -1,0 +1,27 @@
+{
+  "B1_mcq_suffix": "\nAnswer with the option's letter from the given choices directly.",
+  "B1_mcq_format": "{question}\n{lettered_options}{suffix}",
+  "B6_orientation_prompts": [
+    "Which direction is the {object} facing?\nA. toward the camera\nB. away from the camera\nC. toward the left side of the image\nD. toward the right side of the image\nAnswer with the option's letter from the given choices directly.",
+    "From the camera's point of view, the {object} is facing:\n(A) the viewer\n(B) away from the viewer\n(C) the left of the image\n(D) the right of the image\nAnswer with a single letter.",
+    "Look at the {object}. Is its front pointing toward the camera, away from the camera, to the left side of the image, or to the right side of the image? Answer with one word: toward, away, left, or right."
+  ],
+  "B6_answer_map": {
+    "prompt_0": {"A": "toward", "B": "away", "C": "left", "D": "right"},
+    "prompt_1": {"A": "toward", "B": "away", "C": "left", "D": "right"},
+    "prompt_2": {"toward": "toward", "away": "away", "left": "left", "right": "right"}
+  },
+  "B6_direction_vectors": {"toward": [0, 0, 1], "away": [0, 0, -1], "left": [-1, 0, 0], "right": [1, 0, 0]},
+  "UGA_viewpoint_query": "Is the {side} side of the {object} facing the camera? Answer yes or no.",
+  "UGA_attribute_queries": {
+    "0_facing_image_right": "Is the {object} facing toward the right side of the image? Answer yes or no.",
+    "1_facing_camera": "Is the {object} facing toward the camera? Answer yes or no."
+  },
+  "parsing": {
+    "letter": "first standalone capital letter A-D in the reply; unparseable gives option A (B1) or no vote (B6)",
+    "word": "first of toward/away/left/right found in the lower-cased reply; none gives no vote",
+    "yes_no": "reply contains 'yes' after lower-casing means yes; otherwise no"
+  },
+  "max_new_tokens": 16,
+  "decoding": "greedy"
+}

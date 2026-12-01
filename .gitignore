@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.zip
+*.parquet
+*.pth
+*.pt
+*.safetensors
+images/

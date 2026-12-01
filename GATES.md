@@ -1,0 +1,13 @@
+# Prior-work position and feasibility checks
+
+| Check | Result |
+|---|---|
+| Prior work | Closest: BEV3SR (arXiv 2611.09816) enumerates a finite set of heading hypotheses but selects one anchor-heading pair by maximising a score, then routes each query to deterministic geometry or to VLM grounding by its evidence type. Allocentric Perceiver (arXiv 2602.05789) votes over several VLM prompt answers to fix an object's front direction, then passes that single estimate to explicit geometry; it reports Qwen2.5-VL-7B results on the 3DSRBench orientation tasks. SymPL (arXiv 2602.19117, CVPR 2026) reformulates allocentric questions into symbolic layouts from one estimated layout. The step under test here is only the vote over rule outcomes across joint orientation-and-position hypotheses and the margin-gated yes/no query. All three are run as binding baselines (BEV3SR-style selection and two routers, an Allocentric-style prompt-ensemble vote, released SymPL), plus a single-estimate rule and a plain VLM. |
+| Data | 3DSRBench (`ccvl/3DSRBench`, revision `5c90e42`), orientation categories, 525 base items (175 per category); parquet 134,906 B, COCO image zip 303 MB. Card licence CC BY 4.0; images are MS-COCO. Not redistributed. |
+| Code | Released SymPL (Apache-2.0) and its experts are used unmodified apart from environment patches that do not change computation. The rule, hypotheses, vote, gate, routers, and scoring are written from `PREREG.md`. |
+| Compute | One GPU perception pass over 525 items on a free 16 GB T4: experts with test-time augmentation, about 1,400 short yes/no VLM queries, about 2,100 short multiple-choice and orientation queries, and released SymPL on the 400 test items. Estimated 2-4 T4-hours; cap 4 T4-hours on free GPU. All tuning and scoring run on CPU in minutes. |
+| VLM | Open-weight only: Qwen2.5-VL-3B-Instruct, shared by every arm. A 7B model in float16 does not fit one T4 next to the experts. |
+| Disk | Outputs are a small per-item JSONL cache plus result files. Model weights and images stay on the GPU host's temporary disk. |
+| Known risk | Earlier attempts to install the released SymPL stack on a current hosted image failed in the environment (a CUDA extension build, a syntax error in one source file, a missing pytorch3d wheel, and a transformers/accelerate import conflict), before any evaluation. The run plan uses an isolated Python 3.10 environment with pinned versions and a 12-item smoke run first. |
+
+Sources: https://huggingface.co/datasets/ccvl/3DSRBench ; https://github.com/AIRLABkhu/SymPL ; arXiv 2611.09816, 2602.05789, 2602.19117.
