@@ -507,3 +507,13 @@ def test_frozen_prereg_pins_the_input_hashes():
         assert f"`ic022b/{name}`: `{G.sha256_file(os.path.join(BDIR, name))}`" in text, name
     assert C.PARQUET_SHA256 in text
     assert open(os.path.join(BDIR, "PREREG_DRAFT.md")).readline().startswith("Superseded by `ic022b/PREREG.md`")
+
+
+def test_githash_records_the_freeze_commit_and_prereg_sha():
+    path = os.path.join(BDIR, "PREREG.githash")
+    if not os.path.exists(path):
+        pytest.skip("written after the freeze commit")
+    rec = dict(l.split(None, 1) for l in open(path) if l.strip())
+    commit, sha = rec["freeze_commit"].strip(), rec["prereg_sha256"].split()[0]
+    assert len(commit) == 40 and sha == G.sha256_file(os.path.join(BDIR, "PREREG.md"))
+    assert f"git checkout {commit}" in open(os.path.join(BDIR, "RUN.md")).read()

@@ -4,12 +4,12 @@ Script: `ic022b/gpu_perception_b.py`. It imports `scripts/gpu_perception.py` (un
 environment, pins, patches and expert wrappers, and applies `ic022b/sympl_mapping.json` inside the SymPL call.
 Start it with the host Python on one free 16 GB T4 with internet. `--work` holds the environment, weights and
 images (temporary disk, about 20 GB; the IC022 work directory can be reused); `--out` gets `perception.jsonl`,
-`run_meta.json`, `SHA256SUMS.txt` and `log.txt`. `COMMIT` is the frozen commit.
+`run_meta.json`, `SHA256SUMS.txt` and `log.txt`. The frozen commit is `551f9a79061d776d1d5243c1e0ff704750ec685b` (`ic022b/PREREG.githash`); every session checks it out.
 
 ## 0. Code (every session)
 ```
 git clone --branch cpu-agent https://github.com/sudeshgm/ic022-orientation-vote-gate.git /kaggle/temp/ic022_repo
-cd /kaggle/temp/ic022_repo && git checkout COMMIT
+cd /kaggle/temp/ic022_repo && git checkout 551f9a79061d776d1d5243c1e0ff704750ec685b
 ```
 
 ## 1. Smoke run and gate G0 (dev only, never scored)
@@ -27,12 +27,14 @@ python ic022b/gpu_perception_b.py --n-shards 1 --shard 0 --smoke-meta /kaggle/wo
 ```
 ## 2'. Fixed shards (at most 3 sessions; shard N-1 last, it also does the V6 re-query)
 ```
-python ic022b/gpu_perception_b.py --n-shards 3 --shard 0 --smoke-meta SMOKE/run_meta.json --work /kaggle/temp/ic022 --out /kaggle/working/ic022b_shard0
-python ic022b/gpu_perception_b.py --n-shards 3 --shard 1 --smoke-meta SMOKE/run_meta.json --work /kaggle/temp/ic022 --out /kaggle/working/ic022b_shard1
-python ic022b/gpu_perception_b.py --n-shards 3 --shard 2 --smoke-meta SMOKE/run_meta.json --work /kaggle/temp/ic022 --out /kaggle/working/ic022b_shard2
+python ic022b/gpu_perception_b.py --n-shards 3 --shard 0 --smoke-meta /kaggle/working/ic022b_smoke/run_meta.json --work /kaggle/temp/ic022 --out /kaggle/working/ic022b_shard0
+python ic022b/gpu_perception_b.py --n-shards 3 --shard 1 --smoke-meta /kaggle/working/ic022b_smoke/run_meta.json --work /kaggle/temp/ic022 --out /kaggle/working/ic022b_shard1
+python ic022b/gpu_perception_b.py --n-shards 3 --shard 2 --smoke-meta /kaggle/working/ic022b_smoke/run_meta.json --work /kaggle/temp/ic022 --out /kaggle/working/ic022b_shard2
 ```
 Shard k holds positions i with i mod N = k in `ic022b/split.csv` order; `--resume` continues an interrupted
 session. The full run refuses to start unless the smoke `run_meta.json` records G0 as passed.
+In a new session, first copy the smoke output folder back to `/kaggle/working/ic022b_smoke/` (or pass its
+path to `--smoke-meta`).
 
 ## 3. Merge (CPU)
 ```
