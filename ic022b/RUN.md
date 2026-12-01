@@ -43,6 +43,25 @@ python ic022b/gpu_perception_b.py merge ic022b/cache ic022b_shard0 [ic022b_shard
 Checks every `SHA256SUMS.txt`, G0, and that each of the 685 items appears once; writes `ic022b/cache/`.
 Commit the cache with its SHA-256 before any accuracy is computed.
 
+## 4. CPU scoring (`ic022b/analyze_b.py`; each step refuses to run out of order)
+```
+python ic022b/analyze_b.py merge --shard-dirs ic022b_shard0 [ic022b_shard1 ic022b_shard2] --smoke-dir ic022b_smoke [--failed-smoke-dir ic022b_smoke_before_fix]
+python ic022b/analyze_b.py validate --parquet 3dsrbench_v1-00000-of-00001.parquet
+python ic022b/analyze_b.py commit-cache
+python ic022b/analyze_b.py tune-dev --parquet 3dsrbench_v1-00000-of-00001.parquet
+python ic022b/analyze_b.py commit-dev
+python ic022b/analyze_b.py score-test --parquet 3dsrbench_v1-00000-of-00001.parquet
+python ic022b/analyze_b.py commit-results
+```
+`merge` is the step 3 merge plus the smoke copies of addendum A1.2 (`smoke_run_meta.json`, `smoke_perception.jsonl`)
+in `ic022b/cache/SHA256SUMS.txt`. `validate` reads the parquet with the answer column projected out and writes
+`ic022b/results/label_free_checks.json` (hashes, counts, G0, V1, V4-V8). `commit-cache` commits the cache and that
+file. `tune-dev` refuses unless they are committed and reads dev answers only; it writes
+`ic022b/results/dev_choices.json` once. `score-test` refuses unless `dev_choices.json` is committed and the SHA-256 of
+`ic022b/PREREG.md` matches `ic022b/PREREG.githash`; it scores the test set once and writes
+`ic022b/results/results.json` and `ic022b/RESULTS.md` (section 10 outcome, section 11 reports). Code:
+`analysis_b.py`, `arms_b.py`, `tuning_b.py`, `validity_b.py`.
+
 ## Files
 - `PREREG_DRAFT.md`: the pre-registration draft.
 - `split.csv`, `split.sha256.txt`, `make_split.py`: fixed split (label-free rebuild).
@@ -50,4 +69,4 @@ Commit the cache with its SHA-256 before any accuracy is computed.
 - `image_overlap_ids.csv`, `image_overlap_ids.sha256.txt`, `make_overlap.py`: items whose image also appears in IC022 (sensitivity analysis).
 - `INPUTS.sha256`: SHA-256 of split, prompts, mapping and overlap list (the GPU script checks split, prompts and mapping).
 - `questions.py` (names, mapping), `rules.py` (rules, hypotheses, UGA), `decision.py`, `power.py` (section 8).
-- Tests: `tests/test_ic022b.py` with `tests/gpu_mocks_b.py`.
+- Tests: `tests/test_ic022b.py` with `tests/gpu_mocks_b.py`; scoring pipeline end to end on synthetic GPU outputs: `tests/test_ic022b_scoring.py` with `tests/synth_b.py`.

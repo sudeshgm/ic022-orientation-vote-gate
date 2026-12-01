@@ -2,7 +2,7 @@
 
 Entries resolve details that `ic022b/PREREG.md` (frozen; SHA-256 in `ic022b/PREREG.githash`) leaves open. Each is committed before the step it affects. None changes an arm, a rule, a threshold or the decision rule, and none uses any IC022b result: no IC022b perception has been run.
 
-## B1. Details of the CPU scoring left open by the text (2026-12-01 13:56 IST, before perception, dev tuning and test scoring)
+## A1. Details of the CPU scoring left open by the text (2026-12-01 13:56 IST, before perception, dev tuning and test scoring)
 
 1. **B0 on multi_object_facing.** The two options of a facing item are the names of that item's objects, so a per-category majority option text does not exist. B0 for facing is the majority option position (A or B) among the dev gold answers, ties to A; for the other three categories it is the majority option text on dev, ties to the earlier option (as IC022). B0 is reported only.
 2. **G0 and V8 records in the cache.** The merge of the shard outputs keeps the smoke sessions but not the smoke run's gate record. The CPU merge step therefore also copies the passing smoke run's `run_meta.json` and `perception.jsonl` into `ic022b/cache/` as `smoke_run_meta.json` and `smoke_perception.jsonl`, listed in `ic022b/cache/SHA256SUMS.txt`. G0 passes only if the copied record says it passed and a recount from the copied smoke records (20 gate items, at least 10 parseable) agrees. If the single fix of section 9 was used, the earlier failed smoke run's sessions are added to the merged run metadata so that V8 counts every GPU session.

@@ -110,8 +110,9 @@ def hypotheses(rec):
     return out
 
 
-def apply(rec, h, swap):
-    return rule(rec["category"], options(rec), h["f_ref"], h["f_t1"], h["p_ref"], h["p_t1"], h["p_t2"], swap)
+def apply(rec, h, swap, same_deg=C.SAME_DIR_DEG):
+    return rule(rec["category"], options(rec), h["f_ref"], h["f_t1"], h["p_ref"], h["p_t1"], h["p_t2"], swap,
+                same_deg=same_deg)
 
 
 def single_estimate(rec):
@@ -183,14 +184,18 @@ def yes(reply):
     return reply is not None and "yes" in str(reply).lower()
 
 
-def uga_predict(rec, swap, tau, b1_answer):
+def rule_answers(rec, swap, same_deg=C.SAME_DIR_DEG):
+    """(H, answers of the K hypotheses, single-estimate answer)."""
+    H = hypotheses(rec)
+    return H, [apply(rec, h, swap, same_deg) for h in H], apply(rec, single_estimate(rec), swap, same_deg)
+
+
+def uga_predict(rec, swap, tau, b1_answer, same_deg=C.SAME_DIR_DEG):
     """(answer, called, info), as IC022 section 6 with the category extensions of PREREG_DRAFT.md section 6."""
     if not rec.get("expert_ok"):
         return b1_answer, True, {"route": "expert_fail"}
     cat, opts = rec["category"], options(rec)
-    H = hypotheses(rec)
-    answers = [apply(rec, h, swap) for h in H]
-    single = apply(rec, single_estimate(rec), swap)
+    H, answers, single = rule_answers(rec, swap, same_deg)
     m = margin(answers, C.K_HYP[cat])
     order = ordered(answers, opts, single)
     info = {"margin": m, "pre_query": order[0], "single": single}
