@@ -193,6 +193,10 @@ def test_rule_parallel_and_same_direction():
     assert R.rule(Q.SAME, None, [1, 0, 0], [-1, 0, 0.2]) == "very different directions"
     assert R.rule(Q.SAME, None, [1, 0, 0], [0, 0, 0]) == "very different directions"  # zero vector: 90 deg
     assert R.rule(Q.PARALLEL, None, [1, 0, 0], [1, 0, 0], swap=True) == "perpendicular"
+    # same_direction threshold 45 deg; 90 deg is a reported sensitivity only
+    assert C.SAME_DIR_DEG == 45.0 and C.SAME_DIR_DEG_SENSITIVITY == 90.0
+    assert R.rule(Q.SAME, None, [1, 0, 0], [0.5, 0, 1]) == "very different directions"  # about 63 deg
+    assert R.rule(Q.SAME, None, [1, 0, 0], [0.5, 0, 1], same_deg=90.0) == "same or similar directions"
 
 
 def test_hypotheses_counts_and_order():
@@ -235,31 +239,64 @@ def test_uga_vote_gate_and_queries():
         R.uga_predict(r, False, 0.75, "x")[2]))
 
 
+def test_b2_arms_bind_on_facing_only():
+    f = {"category": Q.FACING, "options": ["chair", "lamp"], "b2": {"raw": "lamp", "sympl_category": "facing"}}
+    assert R.b2_arms(f, "chair") == ("lamp", "lamp")
+    f["b2"]["raw"] = "fail : object detection fail"
+    assert R.b2_arms(f, "chair") == (R.B2_FAIL, "chair")
+    o = {"category": Q.PARALLEL, "b2": {"raw": MAPPING["unsupported_output"], "sympl_category": None}}
+    assert R.b2_arms(o, "parallel") == ("parallel", "parallel")
+
+
 # ---------------------------------------------------------------- power and decision
-def test_power_bar_matches_decision_constant():
-    p = PW.lower_bar()
-    assert p["n"] == 545 and p["L0"] == D.L0 == 0.89
-    assert p["se_plan"] == pytest.approx(100 * np.sqrt((0.12 - 0.0025) / 545))
-    oc = PW.analytic_oc(5.0, 0.12, D.L0)
-    assert oc["go"] == pytest.approx(0.80, abs=0.005)
-    assert PW.analytic_oc(0.0, 0.12, D.L0)["go"] < 0.01
-    mc = PW.simulate_oc(5.0, 0.12, D.L0, sims=3000, seed=0)
-    assert 0.77 < mc["go"] < 0.84
+def test_power_rule_operating_characteristics():
+    assert C.DELTA == 5.0 and C.Z_POWER == 0.842 and not hasattr(C, "PD_PLAN")
+    assert PW.se_points(0.12, 5.0) == pytest.approx(100 * np.sqrt((0.12 - 0.0025) / 545))
+    for p in (0.06, 0.12, 0.18):  # P(GO | +5) about 0.80 at every assumed discordance; P(GO | 0) <= 2.5%
+        assert PW.analytic_oc(5.0, p)["go"] == pytest.approx(0.80, abs=0.01)
+        assert PW.analytic_oc(0.0, p)["go"] <= 0.025 + 1e-9
+    mc = PW.simulate_oc(5.0, 0.12, sims=3000, seed=0)
+    assert 0.77 < mc["go"] < 0.83 and mc["kill"] < 0.05
+    assert PW.simulate_oc(0.0, 0.12, sims=3000, seed=0)["go"] < 0.02
+    assert PW.classify(4.0, 1.2, 6.8, 1.3) == "go" and PW.classify(3.5, 1.0, 6.0, 1.3) == "noise"
+    assert PW.classify(1.0, -1.5, 3.5, 1.3) == "kill"
 
 
 def test_decision_branches():
     ok = {k: {"pass": True} for k in ("G0", "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8")}
-    assert D.decide(ok, 20.0, 1.2, 7.0)[0] == D.GO
-    assert D.decide(ok, 20.0, 0.89, 7.0)[0] == D.INC_NOISE  # strictly greater than L0
-    assert D.decide(ok, 20.0, -1.0, 4.9)[0] == D.KILL
-    assert D.decide(ok, 41.0, 3.0, 9.0)[0] == D.KILL
-    assert D.decide(ok, 20.0, 0.5, 5.0)[0] == D.INC_NOISE
-    bad = dict(ok, G0={"pass": False})
-    v, clause = D.decide(bad, 20.0, 3.0, 9.0)
+    se = 1.4  # bar = 5.0 - 0.842 * 1.4 = 3.8212
+    assert D.go_bar(se) == pytest.approx(3.8212)
+    assert D.decide(ok, 3.83, 20.0, 1.1, 6.6, se)[0] == D.GO
+    assert D.decide(ok, 3.80, 20.0, 1.1, 6.6, se)[0] == D.INC_NOISE  # M below the bar
+    assert D.decide(ok, 3.90, 20.0, 0.0, 6.6, se)[0] == D.INC_NOISE  # lower end must be > 0
+    assert D.decide(ok, 1.0, 20.0, -1.7, 4.9, se)[0] == D.KILL
+    assert D.decide(ok, 6.0, 41.0, 3.0, 9.0, se)[0] == D.KILL
+    assert D.decide(ok, 2.0, 20.0, -0.5, 5.0, se)[0] == D.INC_NOISE
+    v, clause = D.decide(dict(ok, G0={"pass": False}), 6.0, 20.0, 3.0, 9.0, se)
     assert v == D.INC_INVALID and "SymPL gate" in clause
-    v, clause = D.decide(dict(ok, V8={"pass": False}), 20.0, 3.0, 9.0)
+    v, clause = D.decide(dict(ok, V8={"pass": False}), 6.0, 20.0, 3.0, 9.0, se)
     assert v == D.INC_INVALID and "BLOCKED-ON compute" in clause
-    assert D.go_bar(-0.5) == 0.0  # never below 0
+
+
+def test_overlap_list_hash_and_content():
+    path = os.path.join(BDIR, "image_overlap_ids.csv")
+    sha = G.sha256_file(path)
+    assert sha == open(os.path.join(BDIR, "image_overlap_ids.sha256.txt")).read().split()[0]
+    sums = dict(reversed(l.split()) for l in open(os.path.join(BDIR, "INPUTS.sha256")) if l.strip())
+    assert sums["image_overlap_ids.csv"] == sha
+    rows = list(csv.DictReader(open(path)))
+    assert len(rows) == 21 and sum(r["split"] == "dev" for r in rows) == 6
+    assert {r["index"] for r in rows if r["split"] == "test"} == set(
+        "JWBBF0L5 OG0N0OH9 7XOCXGYA D6A19429 Y1K57348 4I696POP 8M8Q44KT 4893V7CA REQTJYNB Z8OQJ1A2 "
+        "B7522WHP SF6F1EFP 274VVAGD LUZGWCH7 CKIE4S8Q".split())
+    split = {r["index"]: r for r in csv.DictReader(open(SPLIT_B))}
+    assert all(split[r["index"]]["split"] == r["split"] and split[r["index"]]["category"] == r["category"] for r in rows)
+
+
+@pytest.mark.skipif(not os.path.exists(REAL), reason="3DSRBench parquet not present")
+def test_overlap_list_rebuilds_from_image_urls():
+    from ic022b import make_overlap as MO
+    assert MO.to_csv(MO.build(REAL)) == open(os.path.join(BDIR, "image_overlap_ids.csv")).read()
 
 
 # ---------------------------------------------------------------- GPU script: blindness and behaviour

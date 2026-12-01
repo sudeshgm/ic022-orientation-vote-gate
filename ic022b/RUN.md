@@ -4,7 +4,7 @@ Script: `ic022b/gpu_perception_b.py`. It imports `scripts/gpu_perception.py` (un
 environment, pins, patches and expert wrappers, and applies `ic022b/sympl_mapping.json` inside the SymPL call.
 Start it with the host Python on one free 16 GB T4 with internet. `--work` holds the environment, weights and
 images (temporary disk, about 20 GB; the IC022 work directory can be reused); `--out` gets `perception.jsonl`,
-`run_meta.json`, `SHA256SUMS.txt` and `log.txt`. `COMMIT` is the frozen `cpu-agent` commit.
+`run_meta.json`, `SHA256SUMS.txt` and `log.txt`. `COMMIT` is the frozen commit.
 
 ## 0. Code (every session)
 ```
@@ -45,6 +45,7 @@ Commit the cache with its SHA-256 before any accuracy is computed.
 - `PREREG_DRAFT.md`: the pre-registration draft.
 - `split.csv`, `split.sha256.txt`, `make_split.py`: fixed split (label-free rebuild).
 - `prompts.json`: all VLM prompt text. `sympl_mapping.json`: SymPL reasoning-category mapping and output parsing.
-- `INPUTS.sha256`: SHA-256 of split, prompts and mapping (checked by the GPU script).
+- `image_overlap_ids.csv`, `image_overlap_ids.sha256.txt`, `make_overlap.py`: items whose image also appears in IC022 (sensitivity analysis).
+- `INPUTS.sha256`: SHA-256 of split, prompts, mapping and overlap list (the GPU script checks split, prompts and mapping).
 - `questions.py` (names, mapping), `rules.py` (rules, hypotheses, UGA), `decision.py`, `power.py` (section 8).
 - Tests: `tests/test_ic022b.py` with `tests/gpu_mocks_b.py`.

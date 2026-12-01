@@ -47,8 +47,8 @@ def swap_answer(cat, ans, opts):
     return C.SWAP[cat][ans]
 
 
-def rule(cat, opts, f_ref, f_t1=None, p_ref=None, p_t1=None, p_t2=None, swap=False):
-    """Answer text for one hypothesis."""
+def rule(cat, opts, f_ref, f_t1=None, p_ref=None, p_t1=None, p_t2=None, swap=False, same_deg=C.SAME_DIR_DEG):
+    """Answer text for one hypothesis. same_deg: same_direction threshold (45; 90 is a reported sensitivity)."""
     if cat == FACING:
         a1 = angle_deg(f_ref, xz(p_t1) - xz(p_ref))
         a2 = angle_deg(f_ref, xz(p_t2) - xz(p_ref))
@@ -66,7 +66,7 @@ def rule(cat, opts, f_ref, f_t1=None, p_ref=None, p_t1=None, p_t2=None, swap=Fal
         th = angle_deg(f_ref, f_t1)
         ans = "parallel" if (th < C.PARALLEL_DEG or th > 180.0 - C.PARALLEL_DEG) else "perpendicular"
     elif cat == SAME:
-        ans = "same or similar directions" if angle_deg(f_ref, f_t1) < C.SAME_DIR_DEG else "very different directions"
+        ans = "same or similar directions" if angle_deg(f_ref, f_t1) < same_deg else "very different directions"
     else:
         raise ValueError(cat)
     return swap_answer(cat, ans, opts) if swap else ans
@@ -209,3 +209,18 @@ def uga_predict(rec, swap, tau, b1_answer):
     if not kept:
         return single, True, info
     return ordered(kept, opts, single)[0], True, info
+
+
+# B2a / B2b (section 6): released SymPL binds on the facing category only.
+B2_FAIL = "FAIL"  # an unparseable SymPL output on a facing item; never equal to an option, so scored wrong
+
+
+def b2_arms(rec, b1_answer):
+    """(B2a, B2b) for one item. Facing: B2a = parsed SymPL answer, or FAIL when unparseable; B2b = parsed SymPL
+    answer, or B1's answer when unparseable. Other categories (no SymPL reasoning category): B2a = B2b = B1."""
+    from .questions import parse_sympl_answer
+    if rec["category"] != C.SYMPL_CATEGORY:
+        return b1_answer, b1_answer
+    b2 = rec.get("b2") or {}
+    parsed = parse_sympl_answer(b2.get("raw"), b2.get("sympl_category"), options(rec))
+    return (parsed if parsed is not None else B2_FAIL), (parsed if parsed is not None else b1_answer)

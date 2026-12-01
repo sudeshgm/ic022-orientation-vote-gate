@@ -33,11 +33,13 @@ K_HYP = {FACING: 8, VTOWARD: 8, PARALLEL: 16, SAME: 16}
 
 VIEW_FRONT_DEG = 45.0    # angle(f, c) < 45 deg: front; > 135 deg: back (as IC022)
 PARALLEL_DEG = 45.0      # line angle < 45 deg or > 135 deg: parallel
-SAME_DIR_DEG = 90.0      # directed angle < 90 deg: same or similar directions
+SAME_DIR_DEG = 45.0      # directed angle < 45 deg: same or similar directions
+SAME_DIR_DEG_SENSITIVITY = 90.0  # reported only (section 11)
 
 TAU_GRID = (-1.0, 0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75)
 S_GRID = (0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6)
 CALL_RATE_CAP = 40.0
+SYMPL_CATEGORY = FACING  # B2a/B2b use SymPL on this category only; B1 elsewhere
 BINDING_ARMS = ("B1", "B2a", "B2b", "B3", "B4", "B5a", "B5b", "B6")
 B5A_TO_VLM = (PARALLEL, SAME)  # orientation-only comparisons go to B1; facing and viewpoint-toward-object to B4
 
@@ -48,7 +50,10 @@ BOOT_SEED = 0
 DELTA = 5.0          # minimum meaningful gain, points
 ALPHA_TWO_SIDED = 0.05
 POWER = 0.80
-PD_PLAN = 0.12       # planning discordance rate (share of test items where exactly one of UGA, arm* is correct)
+Z_POWER = 0.842      # z_{0.80}; GO needs M >= DELTA - Z_POWER * SE_hat
+# Assumed discordance rates (share of test items where exactly one of UGA and arm* is correct), used only for the
+# sensitivity table of the operating characteristics; the rule itself uses SE_hat from the bootstrap.
+PD_ASSUMED = (0.06, 0.09, 0.12, 0.15, 0.18)
 
 SMOKE_PER_CATEGORY = 6
 SMOKE_SYMPL_N = 20
