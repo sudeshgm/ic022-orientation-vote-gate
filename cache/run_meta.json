@@ -1,0 +1,154 @@
+{
+  "session_meta": [
+    {
+      "checkpoints_sha256": {
+        "depth_pro.pt": "3eb35ca68168ad3d14cb150f8947a4edf85589941661fdb2686259c80685c0ce",
+        "groundingdino_swint_ogc.pth": "3b3ca2563c77c69f651d7bd133e97139c186df06231157a64c507099c52bc799",
+        "orient_anything_dino_weight.pt": "ffa7d35172303c22a9b1f259b47ee6796a14a000532a84212b53f91a3e9a2e71",
+        "sam_vit_h_4b8939.pth": "a7bf3b02f3ebf1267aba913ff637d9a2d5c33d3173bb679e46d9f338c26f262e"
+      },
+      "code": {
+        "GroundingDINO": "856dde20aee659246248e20734ef9ba5214f5e44",
+        "Orient-Anything": "759282c26e924988c952d6d33212c48349dc9aff",
+        "SymPL": "384c75d0219dfaaf33280e01ebe5f0d2e19eeed3",
+        "ml-depth-pro": "9e65e4dbe9568d23c546fcec53302b10445e109e"
+      },
+      "data": {
+        "parquet_sha256": "e304521774dacfa9ed61a07af859f9997cff9265409c9a8d03da5f89bb0a217c",
+        "zip_sha256": "391673d4a38d915ffe7d86eb964343937cd3f5bef7dd36374da3f36780811f8b",
+        "zip_size": 303448788
+      },
+      "patches": [
+        {
+          "file": "sympl/vision_modules/detection.py",
+          "line": 367,
+          "patch": "drop unmatched triple-quote line"
+        },
+        {
+          "file": "GroundingDINO/groundingdino/models/GroundingDINO/ms_deform_attn.py",
+          "patch": "pure-PyTorch deformable attention (CUDA extension not built)"
+        },
+        {
+          "file": "pytorch3d.renderer",
+          "patch": "pure-torch look_at_view_transform with identical math (shim package)"
+        },
+        {
+          "file": "sympl/vlms/vlm_qwenvl2_5.py",
+          "patch": "VLM loaded from Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3 in float16 (T4 has no bfloat16)"
+        }
+      ],
+      "pip_freeze": "accelerate==1.6.0\naddict==2.4.0\nannotated-types==0.8.0\nasttokens==3.0.2\nattrs==26.1.0\nav==17.1.0\nblinker==1.9.0\ncertifi==2026.11.20\ncharset-normalizer==3.5.3\nclick==8.5.1\ncloudpickle==3.1.3\ncomm==0.2.3\nconfigargparse==1.10.2\ncontourpy==1.3.2\ncycler==0.12.1\ndash==4.5.2\ndecorator==5.3.2\ndefusedxml==0.7.1\n-e file:///kaggle/temp/ic022/SymPL/sympl/vision_modules/src/ml-depth-pro\nexceptiongroup==1.3.2\nexecuting==2.3.0\nfastjsonschema==2.22.3\nfilelock==4.1.0\nflask==3.1.3\nfonttools==4.65.0\nfsspec==2026.9.0\nhf-xet==1.8.0\nhuggingface-hub==0.36.2\nidna==3.20\nimportlib-metadata==9.0.1\nipython==8.39.0\nipywidgets==8.1.9\nitsdangerous==2.2.0\njanus==2.0.0\njedi==0.20.1\njinja2==3.1.6\njoblib==1.6.0\njsonschema==4.26.0\njsonschema-specifications==2025.9.1\njupyter-core==5.9.1\njupyterlab-widgets==3.0.17\nkiwisolver==1.5.1\nmarkupsafe==3.0.3\nmatplotlib==3.10.9\nmatplotlib-inline==0.2.2\nmpmath==1.3.0\nnarwhals==2.30.0\nnbformat==5.11.1\nnest-asyncio==1.6.0\nnetworkx==3.4.2\nnumpy==1.26.4\nnvidia-cublas-cu12==12.1.3.1\nnvidia-cuda-cupti-cu12==12.1.105\nnvidia-cuda-nvrtc-cu12==12.1.105\nnvidia-cuda-runtime-cu12==12.1.105\nnvidia-cudnn-cu12==9.1.0.70\nnvidia-cufft-cu12==11.0.2.54\nnvidia-curand-cu12==10.3.2.106\nnvidia-cusolver-cu12==11.4.5.107\nnvidia-cusparse-cu12==12.1.0.106\nnvidia-nccl-cu12==2.20.5\nnvidia-nvjitlink-cu12==12.9.86\nnvidia-nvtx-cu12==12.1.105\nopen3d==0.18.0\nopencv-python==4.10.0.84\npackaging==26.4\npandas==2.3.3\nparso==0.8.7\npexpect==4.9.0\npillow==12.3.0\npillow-heif==1.8.1\nplatformdirs==4.12.4\nplotly==7.2.0\nprompt-toolkit==3.0.53\npsutil==7.2.2\nptyprocess==0.7.0\npure-eval==0.2.4\npyarrow==25.0.1\npycocotools==2.0.11\npydantic==2.14.4\npydantic-core==2.50.5\npydeprecate==0.15.0\npyglet==1.5.27\npygments==2.21.0\npyparsing==3.3.3\npyquaternion==0.9.9\npython-box==7.4.1\npython-dateutil==3.0.0\npytz==2026.6\npyyaml==6.0.4\nqwen-vl-utils==0.0.10\nreferencing==0.37.0\nregex==2026.9.29\nrequests==2.34.2\nretrying==1.4.2\nrpds-py==0.30.0\nsafetensors==0.8.0\nscikit-learn==1.7.2\nscipy==1.15.3\nsegment-anything @ git+https://github.com/facebookresearch/segment-anything.git@dca509fe793f601edb92606367a655c15ac00fdf\nsetuptools==84.2.1\nsix==1.17.0\nstack-data==0.6.3\nsupervision==0.32.3\nsympy==1.14.0\nthreadpoolctl==3.8.0\ntimm==1.0.31\ntokenizers==0.21.4\ntomli==2.5.0\ntorch==2.4.1+cu121\ntorchvision==0.19.1+cu121\ntqdm==4.70.1\ntraitlets==5.16.1\ntransformers==4.51.3\ntrimesh==4.7.4\ntriton==3.0.0\ntyping-extensions==4.16.0\ntyping-inspection==0.4.5\ntzdata==2026.6\nurllib3==2.8.0\nwcwidth==0.9.5\nwerkzeug==3.1.9\nwidgetsnbextension==4.0.16\nyapf==0.43.0\nzipp==4.1.2\n"
+    }
+  ],
+  "sessions": [
+    {
+      "accelerate": "1.6.0",
+      "cuda": "12.1",
+      "cuda_available": true,
+      "gpu": "Tesla T4",
+      "import_check": "from transformers import BertModel, Qwen2_5_VLForConditionalGeneration: ok",
+      "items_s": 77.2058048248291,
+      "n_items": 12,
+      "n_shards": null,
+      "python": "3.10.22",
+      "setup_s": 367.22915482521057,
+      "shard": null,
+      "smoke": true,
+      "status": "complete",
+      "sys_prefix": "/kaggle/temp/ic022/venv",
+      "t0": 1796090608.5095615,
+      "timing_mean_s": {
+        "b1": 0.6556328733762106,
+        "b6": 1.0600198705991108,
+        "depth": 1.1809186339378357,
+        "detection": 0.5099969506263733,
+        "image": 0.009858946005503336,
+        "orientation": 0.2860812147458394,
+        "sympl": 1.9950839082400005,
+        "uga_bank": 0.7231251001358032
+      },
+      "timing_total_s": {
+        "b1": 7.867594480514526,
+        "b6": 12.720238447189331,
+        "depth": 14.171023607254028,
+        "detection": 6.1199634075164795,
+        "image": 0.11830735206604004,
+        "orientation": 3.4329745769500732,
+        "sympl": 23.941006898880005,
+        "uga_bank": 8.677501201629639
+      },
+      "torch": "2.4.1+cu121",
+      "transformers": "4.51.3",
+      "v6_s": 5.298077821731567,
+      "wall_s": 449.74648690223694
+    },
+    {
+      "accelerate": "1.6.0",
+      "cuda": "12.1",
+      "cuda_available": true,
+      "gpu": "Tesla T4",
+      "import_check": "from transformers import BertModel, Qwen2_5_VLForConditionalGeneration: ok",
+      "items_s": 3302.8941400051117,
+      "n_items": 525,
+      "n_shards": 1,
+      "python": "3.10.22",
+      "setup_s": 417.72669219970703,
+      "shard": 0,
+      "smoke": false,
+      "status": "complete",
+      "sys_prefix": "/kaggle/temp/ic022/venv",
+      "t0": 1796091331.647616,
+      "timing_mean_s": {
+        "b1": 0.5529394063495454,
+        "b6": 1.0807958462124778,
+        "depth": 1.3569906666165306,
+        "detection": 0.3353373077937535,
+        "image": 0.006628971099853515,
+        "orientation": 0.3129361034574963,
+        "sympl": 2.1631797343492507,
+        "uga_bank": 0.9841813391730899
+      },
+      "timing_total_s": {
+        "b1": 290.29318833351135,
+        "b6": 567.4178192615509,
+        "depth": 712.4200999736786,
+        "detection": 176.05208659172058,
+        "image": 3.4802098274230957,
+        "orientation": 164.29145431518555,
+        "sympl": 865.2718937397003,
+        "uga_bank": 516.6952030658722
+      },
+      "torch": "2.4.1+cu121",
+      "transformers": "4.51.3",
+      "v6_s": 5.4448089599609375,
+      "wall_s": 3726.08105635643
+    }
+  ],
+  "total_wall_s": 4175.827543258667,
+  "v6": {
+    "ids": [
+      "089B1CW6",
+      "0XIZ0MZC",
+      "13SCIBY3",
+      "1PIDGNTD",
+      "40ZZU3JS",
+      "5T3Q2KO3",
+      "6BB854SI",
+      "7C2710P7",
+      "7ZGPUU71",
+      "93O1RXPD"
+    ],
+    "replies": {
+      "089B1CW6": "A",
+      "0XIZ0MZC": "B.",
+      "13SCIBY3": "B",
+      "1PIDGNTD": "A",
+      "40ZZU3JS": "B",
+      "5T3Q2KO3": "B",
+      "6BB854SI": "A.",
+      "7C2710P7": "B.",
+      "7ZGPUU71": "B.",
+      "93O1RXPD": "B"
+    }
+  }
+}

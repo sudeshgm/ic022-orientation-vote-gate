@@ -1,0 +1,74 @@
+{
+  "V4": {
+    "expert_ok": 400,
+    "fraction": 1.0,
+    "pass": true
+  },
+  "V5": {
+    "expert_ok": 400,
+    "fraction": 0.365,
+    "non_unanimous": 146,
+    "pass": true
+  },
+  "V6": {
+    "compared": 10,
+    "identical": 10,
+    "ids": [
+      "089B1CW6",
+      "0XIZ0MZC",
+      "13SCIBY3",
+      "1PIDGNTD",
+      "40ZZU3JS",
+      "5T3Q2KO3",
+      "6BB854SI",
+      "7C2710P7",
+      "7ZGPUU71",
+      "93O1RXPD"
+    ],
+    "pass": true
+  },
+  "V7": {
+    "fraction": 0.0,
+    "parseable": 0,
+    "pass": false
+  },
+  "V8": {
+    "all_complete": true,
+    "pass": true,
+    "sessions": [
+      {
+        "gpu": "Tesla T4",
+        "n_shards": null,
+        "shard": null,
+        "smoke": true,
+        "status": "complete",
+        "wall_s": 449.74648690223694
+      },
+      {
+        "gpu": "Tesla T4",
+        "n_shards": 1,
+        "shard": 0,
+        "smoke": false,
+        "status": "complete",
+        "wall_s": 3726.08105635643
+      }
+    ],
+    "shard_sessions": 1,
+    "t4_hours": 1.1599520953496296
+  },
+  "all_525_present": true,
+  "cache_committed": false,
+  "cache_sha256": {
+    "perception.jsonl": {
+      "actual": "6c79c42f1df11c3255ead2e0f5703658c965362fcc23ffd4992fc7b82e0a61c4",
+      "listed": "6c79c42f1df11c3255ead2e0f5703658c965362fcc23ffd4992fc7b82e0a61c4"
+    },
+    "run_meta.json": {
+      "actual": "a9d7be08f8fc846c29ec4377def3afe8b6da0956318233e48dea458ec49f617d",
+      "listed": "a9d7be08f8fc846c29ec4377def3afe8b6da0956318233e48dea458ec49f617d"
+    }
+  },
+  "cache_sha256_ok": true,
+  "missing_images": 0,
+  "records": 525
+}
