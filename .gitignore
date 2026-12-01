@@ -8,3 +8,6 @@ venv/
 *.pt
 *.safetensors
 images/
+.pytest_cache/
+*.jsonl.previous.*
+log.txt

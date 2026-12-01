@@ -14,7 +14,11 @@ This study tests a decision layer: draw K = 8 joint hypotheses of the facing dir
 - `LAUNCH_PACKET.md`: one-page summary.
 - `data/split.csv`, `data/SOURCES.md`: fixed dev / test id list and data hashes.
 - `prompts.json`: every VLM prompt, fixed before the freeze.
-- `gpu_jobs/perception_job.md`: self-contained spec for the one GPU perception pass.
+- `gpu_jobs/perception_job.md`: self-contained spec for the one GPU perception pass; `gpu_jobs/RUN.md`: run commands.
+- `PREREG_ADDENDA.md`: dated entries for gaps found while implementing (written before any perception run).
+- `scripts/gpu_perception.py`: the blind GPU perception script (writes `perception.jsonl`, `run_meta.json`, `SHA256SUMS.txt`).
+- `ic022/`, `scripts/analyze.py`: CPU analysis (rule, hypotheses, vote, gate replay, arms, tuning, bootstrap, validity checks, decision).
+- `tests/`: unit tests on synthetic caches and mocked perception (`python -m pytest -q tests`); `requirements-lock.txt`: CPU stage pins.
 
 ## Data and compute
 3DSRBench orientation categories (525 base items; CC BY 4.0 card; MS-COCO images). Dataset files, images and model weights are not in this repository. One free-GPU perception pass (cap 4 T4-hours) writes a small per-item cache; every tuning step and score then runs on CPU.
