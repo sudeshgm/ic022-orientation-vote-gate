@@ -1,0 +1,2 @@
+PREREG.md freeze commit: 93b8a598f3f7af6bb66bcc820ad5786701fbe2fe
+PREREG.md sha256: bac9045902fefbfb39ca2948d29996337042cce7d73bb3106f0803e1826e55cd
