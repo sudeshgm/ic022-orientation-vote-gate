@@ -1,3 +1,5 @@
+Superseded by `ic022b/PREREG.md` (frozen 2026-12-01 13:52 IST).
+
 # IC022b. Orientation-hypothesis voting with a vote-margin-gated VLM query on the 3DSRBench multi-object orientation questions: pre-registration (DRAFT, 2026-12-01)
 
 Status: draft, not frozen. No IC022b perception has been run and no IC022b number exists. The freeze is a commit of this file as `ic022b/PREREG.md` with its SHA-256 recorded in `ic022b/PREREG.sha256.txt` and the commit hash in `ic022b/PREREG.githash`, before the smoke run. Section 14 records the decisions taken on the open choices of the first draft.
@@ -42,7 +44,8 @@ f is a facing direction, P positions, angle(u, v) the angle in the x-z plane (90
 - viewpoint_towards_object: c = P_Y - P_X (direction from X to Y). angle(f_X, c) < 45 degrees gives "front", > 135 degrees "back"; otherwise "left" if c . left(f_X) > 0, else "right". (IC022's viewpoint rule with the camera replaced by Y.)
 - parallel: theta = angle(f_X, f_Y). "parallel" if theta < 45 or theta > 135 degrees, else "perpendicular" (orientations as lines).
 - same_direction: "same or similar directions" if angle(f_X, f_Y) < 45 degrees, else "very different directions". The same rule with 90 degrees is reported as a sensitivity only (section 11).
-- Sign calibration (as IC022): per category, a binary swap of the answers (A/B for facing, left/right for viewpoint_towards_object, parallel/perpendicular, same/different) is chosen on dev by the accuracy of B3, ties to no swap, and shared by B3, B4, B5a, B5b and UGA; B6 chooses its own swap the same way.
+- Sign calibration (as IC022) for facing and viewpoint_towards_object only: per category, a binary swap of the answers (A/B for facing, left/right for viewpoint_towards_object) is chosen on dev by the accuracy of B3, ties to no swap, and shared by B3, B4, B5a, B5b and UGA; B6 chooses its own swap the same way.
+- parallel and same_direction: no swap, by construction, in every arm. Their rules depend only on the angle between two front vectors estimated in the same frame; a frame sign error flips both vectors and leaves that angle unchanged, so the rule is sign-invariant and a swap could only fit the dev label balance.
 
 ## 5. Hypotheses
 - Orientation hypotheses per oriented object (4): crops at scale 1.0, 1.2, 0.9 of the box and scale 1.0 mirrored (azimuth (360 - az) mod 360), long side 512 (as IC022).
@@ -73,7 +76,7 @@ Binding: B1, B2a, B2b, B3, B4, B5a, B5b, B6. Reported only: B0 (majority class p
 The GPU stage records every candidate query for every item (4 sides, or 2 or 4 attribute queries), so the gate is replayed on CPU.
 
 ## 7. Tuning on dev (nothing else is tuned)
-Sign swaps, B6 swaps, s*, tau, B0 classes; committed in `ic022b/results/dev_choices.json` before any test number.
+Sign swaps (facing and viewpoint_towards_object), B6 swaps (same two categories), s*, tau, B0 classes; committed in `ic022b/results/dev_choices.json` before any test number.
 
 ## 8. Metrics and power calculation
 - Accuracy (%) on the 545 test items; UGA call rate C (%); M = accuracy(UGA) - accuracy(arm*), arm* the best binding arm on all 545 test items (one arm* for the whole test set, ties to the earlier arm in the list of section 6, as IC022).
@@ -97,11 +100,12 @@ Sign swaps, B6 swaps, s*, tau, B0 classes; committed in `ic022b/results/dev_choi
 | +5 | 0.796 / 0.037 / 0.167 | 0.798 / 0.030 / 0.172 | 0.801 / 0.029 / 0.170 | 0.797 / 0.026 / 0.177 | 0.779 / 0.026 / 0.195 |
 | +6 | 0.960 / 0.004 / 0.037 | 0.948 / 0.004 / 0.047 | 0.935 / 0.005 / 0.060 | 0.925 / 0.005 / 0.070 | 0.907 / 0.006 / 0.087 |
 
+- The adaptive bar falls as noise rises: the GO bar on M is 4.14 points at an assumed discordance of 0.06 and 3.48 at 0.18, so a method whose predictions differ from arm*'s on more items meets a lower point bar; the lower-end condition lo > 0 still holds P(GO | true gain 0) at or below 0.023 across the table.
 - Reading: at a true gain of +5, P(GO) is 0.78-0.80 at every assumed discordance and P(KILL) at most 0.04; at a true gain of 0, P(GO) is at most 0.023 and P(KILL) 0.79-1.00. The GO bar on M at the expected SE is 4.14, 3.93, 3.76, 3.61, 3.48 points for assumed discordance 0.06 to 0.18.
 - Why this form: IC022 required M >= delta, which gives about 50% power at a true gain equal to delta whatever n is. Here the point bar is lowered by z_{0.80} measured standard errors, so the meaningful gain is detected with 80% power, and the interval's lower end keeps the false-GO rate at a true gain of 0 at or below 2.5%.
 
 ## 9. Validity checks (a failure means INVALID / INCONCLUSIVE, not KILL)
-- G0 SymPL gate (label-free, before the full run): in the smoke run, B2a is parseable on at least 10 of the first 20 dev ids of `multi_object_facing` (split order). The full-run command refuses to start unless the smoke `run_meta.json` records G0 as passed; the merge refuses a smoke output without a passed G0. If G0 fails, one label-free code fix is allowed: a dated entry in `ic022b/PREREG_ADDENDA.md`, committed before the re-smoke, that changes only how SymPL is called or how its output is parsed (no SymPL computation, no answer, no other arm), applied to every item; then the smoke is repeated on the same 20 dev ids. If G0 fails again, no full run is made and the outcome is INCONCLUSIVE (invalid). V7 on the 140 test facing items remains the independent check of any fix.
+- G0 SymPL gate (label-free, before the full run): in the smoke run, B2a is parseable on at least 10 of the first 20 dev ids of `multi_object_facing` (split order). The full-run command refuses to start unless the smoke `run_meta.json` records G0 as passed; the merge refuses a smoke output without a passed G0. If G0 fails, exactly one label-free code fix is allowed, as a dated entry in `ic022b/PREREG_ADDENDA.md` committed before the re-smoke. The fix may change only how SymPL is called or how its output is parsed. It may not change SymPL's computation, UGA, or any other arm, prompt, rule or threshold, and it may not use any answer. It applies to every item. It is followed by exactly one re-smoke on the same 20 dev ids. If G0 fails on that re-smoke, no further fix or re-smoke is allowed, no full run is made, and the outcome is INCONCLUSIVE (invalid). V7 on the 140 test facing items remains the independent check of any fix.
 - V1 Data: parquet, split, prompts, mapping and image-overlap list SHA-256 as fixed (`ic022b/INPUTS.sha256`); 685 items, 140 dev, 545 test; at most 7 of 685 images missing from zip and URL.
 - V2 Blindness: the GPU script reads the parquet with the answer column projected out (unit test runs it with the column removed); the cache SHA-256 is committed before any accuracy.
 - V3 Completeness: every arm predicts all 545 test items.
@@ -120,7 +124,7 @@ Sign swaps, B6 swaps, s*, tau, B0 classes; committed in `ic022b/results/dev_choi
 lo, hi and SE_hat come from the paired bootstrap of section 8. A KILL is final for this method version. Nothing is changed after test is scored.
 
 ## 11. Reported, not decisive
-As IC022 section 11 (every arm per category with call and VLM-use rates, UGA minus each arm with intervals, tau and s* dev curves, margin histogram, gated items before and after the query, flip-twin consistency where a twin exists (521 of 545 test items), GPU time per stage), plus: M, C, the interval, SE_hat and the section 10 outcome recomputed without the 15 test items of `ic022b/image_overlap_ids.csv` (sensitivity only; arm* recomputed on the remaining 530 items); UGA versus B2a and versus B2b on the 140 facing test items with paired bootstrap intervals; the same_direction rule with a 90-degree threshold for every rule-based arm (sensitivity only, with its own dev-chosen swaps); the share of items with a correct answer among the hypotheses (oracle headroom).
+As IC022 section 11 (every arm per category with call and VLM-use rates, UGA minus each arm with intervals, tau and s* dev curves, margin histogram, gated items before and after the query, flip-twin consistency where a twin exists (521 of 545 test items), GPU time per stage), plus: M, C, the interval, SE_hat and the section 10 outcome recomputed without the 15 test items of `ic022b/image_overlap_ids.csv` (sensitivity only; arm* recomputed on the remaining 530 items); UGA versus B2a and versus B2b on the 140 facing test items with paired bootstrap intervals; the same_direction rule with a 90-degree threshold for every rule-based arm (sensitivity only; no swap, as for the primary rule); the share of items with a correct answer among the hypotheses (oracle headroom).
 
 ## 12. Budget, artefacts and order of work
 - GPU: one free 16 GB T4 (Kaggle), `ic022b/gpu_perception_b.py` (reuses the IC022 environment and expert wrappers of `scripts/gpu_perception.py` unchanged; commands in `ic022b/RUN.md`). Estimate from IC022's per-stage timings: about 0.2 T4-h smoke (setup, 24 items, 20 SymPL runs) and about 1.4-1.7 T4-h full run (setup 0.12 h, 685 items about 0.95 h, SymPL on 140 test facing items about 0.3-0.6 h, whose per-item time with the category supplied is not yet measured); total about 1.6-1.9 T4-h, target 1.6, cap 4. The smoke run writes the projection; a projection above 4 T4-h stops the study (BLOCKED-ON compute).
@@ -144,6 +148,7 @@ As IC022 section 11 (every arm per category with call and VLM-use rates, UGA min
 | KILL rule | M < +5.0 | hi < +5.0 (or C > 40%) | KILL only when the data exclude the meaningful gain |
 | split | 125 / 400 | 140 / 545 (35 per category dev) | more test items for power |
 | same_direction | (new) | 45 degrees (90 reported) | decision |
+| answer swaps | every category | facing and viewpoint_towards_object only | the parallel and same_direction rules are sign-invariant |
 | V1 images | <= 5 of 525 missing | <= 7 of 685 | same share |
 | smoke | 12 dev items | 6 dev items per category + 20 SymPL gate items | every category timed; G0 |
 Unchanged: perception stack, pins, patches, frame, crops, depth scales, tau grid and its 40% dev cap, s* grid, B1/B6 prompt text, C cap 40%, bootstrap, V2-V6, V8, order of work.

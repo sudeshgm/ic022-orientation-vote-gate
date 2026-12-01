@@ -18,10 +18,11 @@ OPTIONS = {
 }
 SWAP = {
     VTOWARD: {"front": "front", "back": "back", "left": "right", "right": "left"},
-    PARALLEL: {"parallel": "perpendicular", "perpendicular": "parallel"},
-    SAME: {"same or similar directions": "very different directions",
-           "very different directions": "same or similar directions"},
 }
+# Answer swaps (sign calibration) exist only for facing and viewpoint_towards_object. For parallel and
+# same_direction the rule depends only on the angle between two front vectors in the same frame, which a frame sign
+# error leaves unchanged, so a swap could only fit the dev label balance: no swap, by construction.
+SWAP_CATEGORIES = (FACING, VTOWARD)
 # Which objects carry an orientation hypothesis set and which carry a position (section 5).
 ORIENTED = {FACING: ("ref",), VTOWARD: ("ref",), PARALLEL: ("ref", "t1"), SAME: ("ref", "t1")}
 POSITIONED = {FACING: ("ref", "t1", "t2"), VTOWARD: ("ref", "t1"), PARALLEL: (), SAME: ()}

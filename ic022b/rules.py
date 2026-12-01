@@ -42,6 +42,9 @@ def options(rec_or_item):
 
 
 def swap_answer(cat, ans, opts):
+    """Swapped answer; parallel and same_direction are never swapped (constants.SWAP_CATEGORIES)."""
+    if cat not in C.SWAP_CATEGORIES:
+        return ans
     if cat == FACING:
         return opts[1] if ans == opts[0] else opts[0]
     return C.SWAP[cat][ans]

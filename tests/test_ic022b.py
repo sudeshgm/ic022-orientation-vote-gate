@@ -192,7 +192,13 @@ def test_rule_parallel_and_same_direction():
     assert R.rule(Q.SAME, None, [1, 0, 0], [1, 0, 0.9]) == "same or similar directions"
     assert R.rule(Q.SAME, None, [1, 0, 0], [-1, 0, 0.2]) == "very different directions"
     assert R.rule(Q.SAME, None, [1, 0, 0], [0, 0, 0]) == "very different directions"  # zero vector: 90 deg
-    assert R.rule(Q.PARALLEL, None, [1, 0, 0], [1, 0, 0], swap=True) == "perpendicular"
+    # parallel and same_direction: no swap by construction (a swap request is ignored)
+    assert C.SWAP_CATEGORIES == (Q.FACING, Q.VTOWARD)
+    assert R.rule(Q.PARALLEL, None, [1, 0, 0], [1, 0, 0], swap=True) == "parallel"
+    assert R.rule(Q.SAME, None, [1, 0, 0], [1, 0, 0.1], swap=True) == "same or similar directions"
+    assert R.swap_answer(Q.SAME, "very different directions", None) == "very different directions"
+    r = rec_of(Q.PARALLEL, [[1, 0, -0.1], [-1, 0, -0.1], [0.1, 0, 1], [-0.1, 0, 1]], [1, 0, 0])
+    assert R.uga_predict(r, True, -1.0, "x")[0] == R.uga_predict(r, False, -1.0, "x")[0]
     # same_direction threshold 45 deg; 90 deg is a reported sensitivity only
     assert C.SAME_DIR_DEG == 45.0 and C.SAME_DIR_DEG_SENSITIVITY == 90.0
     assert R.rule(Q.SAME, None, [1, 0, 0], [0.5, 0, 1]) == "very different directions"  # about 63 deg
@@ -492,3 +498,12 @@ def test_cli_parsing_and_guards(tmp_path):
     rc = GB.main(["--n-shards", "1", "--shard", "0", "--work", str(tmp_path / "w"), "--out", str(tmp_path / "o")])
     assert rc == 2 and "gate G0" in json.load(open(tmp_path / "o" / "run_meta.json"))["sessions"][0]["error"]
     assert not (tmp_path / "w").exists()
+
+
+def test_frozen_prereg_pins_the_input_hashes():
+    text = open(os.path.join(BDIR, "PREREG.md")).read()
+    assert "(FROZEN, 2026-12-01" in text.splitlines()[0]
+    for name in ("split.csv", "image_overlap_ids.csv", "sympl_mapping.json", "prompts.json"):
+        assert f"`ic022b/{name}`: `{G.sha256_file(os.path.join(BDIR, name))}`" in text, name
+    assert C.PARQUET_SHA256 in text
+    assert open(os.path.join(BDIR, "PREREG_DRAFT.md")).readline().startswith("Superseded by `ic022b/PREREG.md`")
