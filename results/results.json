@@ -1,0 +1,407 @@
+{
+  "C": 17.75,
+  "M": 3.25,
+  "accuracy": {
+    "B0": 43.75,
+    "B1": 43.75,
+    "B2a": 0.0,
+    "B2b": 43.75,
+    "B3": 72.0,
+    "B4": 72.25,
+    "B5a": 65.5,
+    "B5b": 72.25,
+    "B6": 53.5,
+    "UGA": 75.5
+  },
+  "arm_star": "B4",
+  "arm_star_accuracy": 72.25,
+  "choices": {
+    "b0": {
+      "orientation_in_front_of": "behind",
+      "orientation_on_the_left": "on the left",
+      "orientation_viewpoint": "left"
+    },
+    "b6_swap": {
+      "orientation_in_front_of": false,
+      "orientation_on_the_left": false,
+      "orientation_viewpoint": false
+    },
+    "s_star": 0.0,
+    "swap": {
+      "orientation_in_front_of": false,
+      "orientation_on_the_left": false,
+      "orientation_viewpoint": false
+    },
+    "tau": 0.25
+  },
+  "ci95_uga_minus_arm_star": [
+    0.5000000000000004,
+    6.000000000000005
+  ],
+  "clause": "INCONCLUSIVE (invalid): any check in section 9 fails (V7)",
+  "inputs": {
+    "counts_ok": true,
+    "ids_in_parquet": true,
+    "n_dev": 125,
+    "n_test": 400,
+    "n_total": 525,
+    "ok": true,
+    "parquet_base_per_category": {
+      "orientation_in_front_of": 175,
+      "orientation_on_the_left": 175,
+      "orientation_viewpoint": 175
+    },
+    "parquet_sha256": "e304521774dacfa9ed61a07af859f9997cff9265409c9a8d03da5f89bb0a217c",
+    "parquet_sha_ok": true,
+    "per_category": {
+      "orientation_in_front_of": {
+        "dev": 42,
+        "test": 133
+      },
+      "orientation_on_the_left": {
+        "dev": 42,
+        "test": 133
+      },
+      "orientation_viewpoint": {
+        "dev": 41,
+        "test": 134
+      }
+    },
+    "prompts_sha256": "0934d437f561a85851b4c5c506e075579f7e7b824e214aa0ce3fe5c9179c6fd6",
+    "prompts_sha_ok": true,
+    "split_rebuild_matches": true,
+    "split_sha256": "5bb39c574b93474c614e42161e6f44c2dd3236d28ead627c3dcbbb5394a54ac5",
+    "split_sha_ok": true
+  },
+  "n_correct": {
+    "B0": 175,
+    "B1": 175,
+    "B2a": 0,
+    "B2b": 175,
+    "B3": 288,
+    "B4": 289,
+    "B5a": 262,
+    "B5b": 289,
+    "B6": 214,
+    "UGA": 302
+  },
+  "n_test": 400,
+  "outcome": "INCONCLUSIVE (invalid)",
+  "per_category_accuracy": {
+    "B0": {
+      "orientation_in_front_of": 51.8796992481203,
+      "orientation_on_the_left": 55.6390977443609,
+      "orientation_viewpoint": 23.880597014925375
+    },
+    "B1": {
+      "orientation_in_front_of": 56.390977443609025,
+      "orientation_on_the_left": 36.090225563909776,
+      "orientation_viewpoint": 38.80597014925373
+    },
+    "B2a": {
+      "orientation_in_front_of": 0.0,
+      "orientation_on_the_left": 0.0,
+      "orientation_viewpoint": 0.0
+    },
+    "B2b": {
+      "orientation_in_front_of": 56.390977443609025,
+      "orientation_on_the_left": 36.090225563909776,
+      "orientation_viewpoint": 38.80597014925373
+    },
+    "B3": {
+      "orientation_in_front_of": 76.69172932330827,
+      "orientation_on_the_left": 84.21052631578948,
+      "orientation_viewpoint": 55.223880597014926
+    },
+    "B4": {
+      "orientation_in_front_of": 73.6842105263158,
+      "orientation_on_the_left": 84.21052631578948,
+      "orientation_viewpoint": 58.95522388059702
+    },
+    "B5a": {
+      "orientation_in_front_of": 73.6842105263158,
+      "orientation_on_the_left": 84.21052631578948,
+      "orientation_viewpoint": 38.80597014925373
+    },
+    "B5b": {
+      "orientation_in_front_of": 73.6842105263158,
+      "orientation_on_the_left": 84.21052631578948,
+      "orientation_viewpoint": 58.95522388059702
+    },
+    "B6": {
+      "orientation_in_front_of": 65.41353383458646,
+      "orientation_on_the_left": 57.142857142857146,
+      "orientation_viewpoint": 38.059701492537314
+    },
+    "UGA": {
+      "orientation_in_front_of": 78.94736842105263,
+      "orientation_on_the_left": 87.21804511278195,
+      "orientation_viewpoint": 60.44776119402985
+    }
+  },
+  "prereg_sha256": "bac9045902fefbfb39ca2948d29996337042cce7d73bb3106f0803e1826e55cd",
+  "primary": {
+    "clause": "INCONCLUSIVE (invalid): any check in section 9 fails (V7)",
+    "outcome": "INCONCLUSIVE (invalid)"
+  },
+  "reported": {
+    "flip_twin_accuracy": {
+      "B0": 44.07216494845361,
+      "B1": 43.81443298969072,
+      "B2a": 0.0,
+      "B2b": 43.81443298969072,
+      "B3": 72.42268041237114,
+      "B4": 72.42268041237114,
+      "B5a": 66.23711340206185,
+      "B5b": 72.42268041237114,
+      "B6": 53.608247422680414,
+      "UGA": 76.03092783505154
+    },
+    "flip_twins": 388,
+    "gated_accuracy_after_query": 60.563380281690144,
+    "gated_accuracy_before_query": 50.70422535211268,
+    "gated_items": 71,
+    "gpu_seconds_per_stage": {
+      "b1": 290.29318833351135,
+      "b6": 567.4178192615509,
+      "depth": 712.4200999736786,
+      "detection": 176.05208659172058,
+      "image": 3.4802098274230957,
+      "orientation": 164.29145431518555,
+      "sympl": 865.2718937397003,
+      "uga_bank": 516.6952030658722
+    },
+    "margin_histogram_expert_ok_test": {
+      "0.0": 53,
+      "0.25": 18,
+      "0.5": 71,
+      "0.75": 4,
+      "1.0": 254
+    },
+    "uga_minus_arm": {
+      "B0": {
+        "ci95": [
+          25.5,
+          37.75000000000001
+        ],
+        "diff": 31.75
+      },
+      "B1": {
+        "ci95": [
+          25.749999999999996,
+          37.99999999999999
+        ],
+        "diff": 31.75
+      },
+      "B2a": {
+        "ci95": [
+          71.25,
+          79.75
+        ],
+        "diff": 75.5
+      },
+      "B2b": {
+        "ci95": [
+          25.749999999999996,
+          37.99999999999999
+        ],
+        "diff": 31.75
+      },
+      "B3": {
+        "ci95": [
+          1.0000000000000009,
+          6.000000000000005
+        ],
+        "diff": 3.5
+      },
+      "B4": {
+        "ci95": [
+          0.5000000000000004,
+          6.000000000000005
+        ],
+        "diff": 3.25
+      },
+      "B5a": {
+        "ci95": [
+          5.75,
+          14.500000000000002
+        ],
+        "diff": 10.0
+      },
+      "B5b": {
+        "ci95": [
+          0.5000000000000004,
+          6.000000000000005
+        ],
+        "diff": 3.25
+      },
+      "B6": {
+        "ci95": [
+          16.500000000000004,
+          27.500000000000004
+        ],
+        "diff": 22.0
+      }
+    },
+    "vlm_use_rate_per_arm": {
+      "B0": {
+        "all": 0.0,
+        "orientation_in_front_of": 0.0,
+        "orientation_on_the_left": 0.0,
+        "orientation_viewpoint": 0.0
+      },
+      "B1": {
+        "all": 100.0,
+        "orientation_in_front_of": 100.0,
+        "orientation_on_the_left": 100.0,
+        "orientation_viewpoint": 100.0
+      },
+      "B2a": {
+        "all": 100.0,
+        "orientation_in_front_of": 100.0,
+        "orientation_on_the_left": 100.0,
+        "orientation_viewpoint": 100.0
+      },
+      "B2b": {
+        "all": 100.0,
+        "orientation_in_front_of": 100.0,
+        "orientation_on_the_left": 100.0,
+        "orientation_viewpoint": 100.0
+      },
+      "B3": {
+        "all": 0.0,
+        "orientation_in_front_of": 0.0,
+        "orientation_on_the_left": 0.0,
+        "orientation_viewpoint": 0.0
+      },
+      "B4": {
+        "all": 0.0,
+        "orientation_in_front_of": 0.0,
+        "orientation_on_the_left": 0.0,
+        "orientation_viewpoint": 0.0
+      },
+      "B5a": {
+        "all": 33.5,
+        "orientation_in_front_of": 0.0,
+        "orientation_on_the_left": 0.0,
+        "orientation_viewpoint": 100.0
+      },
+      "B5b": {
+        "all": 0.0,
+        "orientation_in_front_of": 0.0,
+        "orientation_on_the_left": 0.0,
+        "orientation_viewpoint": 0.0
+      },
+      "B6": {
+        "all": 100.0,
+        "orientation_in_front_of": 100.0,
+        "orientation_on_the_left": 100.0,
+        "orientation_viewpoint": 100.0
+      },
+      "UGA": {
+        "all": 17.75,
+        "orientation_in_front_of": 19.548872180451127,
+        "orientation_on_the_left": 18.045112781954888,
+        "orientation_viewpoint": 15.671641791044776
+      }
+    }
+  },
+  "secondary_v7_waived": {
+    "clause": "KILL: all checks pass and (M < +5.0 or C > 40.0%)",
+    "note": "declared deviation (PREREG_ADDENDA A4): section 10 unchanged with only V7 waived",
+    "outcome": "KILL"
+  },
+  "uga_accuracy": 75.5,
+  "uga_call_rate_per_category": {
+    "orientation_in_front_of": 19.548872180451127,
+    "orientation_on_the_left": 18.045112781954888,
+    "orientation_viewpoint": 15.671641791044776
+  },
+  "uga_calls": 71,
+  "validity": {
+    "V1": {
+      "inputs_ok": true,
+      "missing_images": 0,
+      "pass": true
+    },
+    "V2": {
+      "blind_test_passed": true,
+      "cache_committed_before_accuracy": true,
+      "cache_sha256_ok": true,
+      "pass": true
+    },
+    "V3": {
+      "missing_cache_items": 0,
+      "missing_predictions": {
+        "B0": 0,
+        "B1": 0,
+        "B2a": 0,
+        "B2b": 0,
+        "B3": 0,
+        "B4": 0,
+        "B5a": 0,
+        "B5b": 0,
+        "B6": 0,
+        "UGA": 0
+      },
+      "pass": true
+    },
+    "V4": {
+      "expert_ok": 400,
+      "fraction": 1.0,
+      "pass": true
+    },
+    "V5": {
+      "expert_ok": 400,
+      "fraction": 0.365,
+      "non_unanimous": 146,
+      "pass": true
+    },
+    "V6": {
+      "compared": 10,
+      "identical": 10,
+      "ids": [
+        "089B1CW6",
+        "0XIZ0MZC",
+        "13SCIBY3",
+        "1PIDGNTD",
+        "40ZZU3JS",
+        "5T3Q2KO3",
+        "6BB854SI",
+        "7C2710P7",
+        "7ZGPUU71",
+        "93O1RXPD"
+      ],
+      "pass": true
+    },
+    "V7": {
+      "fraction": 0.0,
+      "parseable": 0,
+      "pass": false
+    },
+    "V8": {
+      "all_complete": true,
+      "pass": true,
+      "sessions": [
+        {
+          "gpu": "Tesla T4",
+          "n_shards": null,
+          "shard": null,
+          "smoke": true,
+          "status": "complete",
+          "wall_s": 449.74648690223694
+        },
+        {
+          "gpu": "Tesla T4",
+          "n_shards": 1,
+          "shard": 0,
+          "smoke": false,
+          "status": "complete",
+          "wall_s": 3726.08105635643
+        }
+      ],
+      "shard_sessions": 1,
+      "t4_hours": 1.1599520953496296
+    }
+  }
+}
