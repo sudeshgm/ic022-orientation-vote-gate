@@ -49,3 +49,9 @@ If exactly one source is required, ViewSpatial Person-Relative-Direction is the 
   `1a388e6146f631616d8c49d8f6713e51a27c61020e151b53b15d6a71d973e243`, read with the answer column projected out.
 - `ViewSpatial-Bench.json` (3.0 MB), SHA-256 `c0c5eb689864496bf8ef350969d9ba9e97e0663c5c3c84005d52a06601a01e8c`;
   only `question_type`, `image_path`, `question` and the option count of `choices` were inspected.
+
+## Final counts (label-free build, `ic022c/make_split.py`, before the freeze)
+
+- S: 378 items, none excluded; 124 HSSD house clusters (62 of 2, 60 of 4, 1 of 6, 1 of 8).
+- V: 842 rows of the task; excluded 173 not_direction ("Which hand / foot"), 24 plural_target, 3 counterfactual ("should"), 1 unparsed, 7 whose image is also in 3DSRBench real (the eighth shared image belongs to an item already excluded): 634 items, all images present in `val2017.zip`.
+- Pooled test set: 1,012 items in 758 clusters. Power at the actual cluster sizes: `ic022c/PREREG.md` section 8.

@@ -1,0 +1,24 @@
+{
+  "b0": "option A of each item",
+  "b6_swap": {
+    "multi_object_facing": false,
+    "multi_object_parallel": false,
+    "multi_object_same_direction": false,
+    "orientation_in_front_of": false,
+    "orientation_on_the_left": false,
+    "orientation_viewpoint": false,
+    "person_relative_direction": false
+  },
+  "s_star": 0.0,
+  "source": "fixed before any IC022c perception: tau, s* and swaps as chosen on dev in IC022 and IC022b; no IC022c dev split",
+  "swap": {
+    "multi_object_facing": false,
+    "multi_object_parallel": false,
+    "multi_object_same_direction": false,
+    "orientation_in_front_of": false,
+    "orientation_on_the_left": false,
+    "orientation_viewpoint": false,
+    "person_relative_direction": false
+  },
+  "tau": -1.0
+}
