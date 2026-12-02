@@ -1,0 +1,200 @@
+{
+  "code": {
+    "GroundingDINO": "856dde20aee659246248e20734ef9ba5214f5e44",
+    "Orient-Anything": "759282c26e924988c952d6d33212c48349dc9aff",
+    "SymPL": "384c75d0219dfaaf33280e01ebe5f0d2e19eeed3",
+    "ml-depth-pro": "9e65e4dbe9568d23c546fcec53302b10445e109e"
+  },
+  "data": {
+    "s_parquet": {
+      "ok": true,
+      "sha256": "1a388e6146f631616d8c49d8f6713e51a27c61020e151b53b15d6a71d973e243",
+      "size": 96338
+    },
+    "s_tsv": {
+      "ok": true,
+      "sha256": "162a1e9a5098d6101594ee4039e7d4bee4998bc8ed9e01a290434cd10f448d5b",
+      "size": 330827074
+    },
+    "v_json": {
+      "ok": true,
+      "sha256": "c0c5eb689864496bf8ef350969d9ba9e97e0663c5c3c84005d52a06601a01e8c",
+      "size": 3012217
+    },
+    "v_zip": {
+      "ok": true,
+      "sha256": "578154ec8dc298c124b571e30f50608a6b23a4cea67d83d37abdca09c17d158a",
+      "size": 563406002
+    }
+  },
+  "gate_g0": {
+    "G0a_sympl": {
+      "min": 10,
+      "n": 20,
+      "parseable": 18,
+      "pass": true,
+      "required_n": 20
+    },
+    "G0b_viewspatial": {
+      "expert_ok": 20,
+      "min": 14,
+      "n": 20,
+      "pass": true,
+      "required_n": 20
+    },
+    "pass": true
+  },
+  "inputs_sha256": {
+    "ic022b/prompts.json": "e7e6340929c97f1328f21b8ad214288a8800e5b69b020b16fe68c9b71b383219",
+    "ic022b/sympl_mapping.json": "4acbf2fd39e16bb4c0422b29c8e354e0b903c7e998b5d1d9b80199f431d551f4",
+    "ic022c/exclusions.csv": "b98181455505afbc1fa3b4d4be8f7bf8ff51637ee14433e8e3f95bdd3722e7cc",
+    "ic022c/fixed_choices.json": "95b5983ae2bff23e9dc2bc7a24e1a89ad1d69799f4bb68cc15af86ea81164d2d",
+    "ic022c/split.csv": "f53b13a8f9dec045c536b570d42b33f41dcb2c2f19a851a231a66e1d04b2f184"
+  },
+  "patches": [
+    {
+      "file": "sympl/vision_modules/detection.py",
+      "line": 367,
+      "patch": "drop unmatched triple-quote line"
+    },
+    {
+      "file": "GroundingDINO/groundingdino/models/GroundingDINO/ms_deform_attn.py",
+      "patch": "pure-PyTorch deformable attention (CUDA extension not built)"
+    },
+    {
+      "file": "pytorch3d.renderer",
+      "patch": "pure-torch look_at_view_transform with identical math (shim package)"
+    },
+    {
+      "file": "sympl/vlms/vlm_qwenvl2_5.py",
+      "patch": "VLM loaded from Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3 in float16 (T4 has no bfloat16)"
+    },
+    {
+      "file": "sympl/sympl_pipeline.py (call site)",
+      "patch": "reasoning_category passed from ic022b/sympl_mapping.json"
+    }
+  ],
+  "pip_freeze": "accelerate==1.6.0\naddict==2.4.0\nannotated-types==0.8.0\nasttokens==3.0.2\nattrs==26.1.0\nav==17.1.0\nblinker==1.9.0\ncertifi==2026.11.20\ncharset-normalizer==3.5.3\nclick==8.5.1\ncloudpickle==3.1.3\ncomm==0.2.3\nconfigargparse==1.10.2\ncontourpy==1.3.2\ncycler==0.12.1\ndash==4.5.2\ndecorator==5.3.2\ndefusedxml==0.7.1\n-e file:///kaggle/temp/ic022/SymPL/sympl/vision_modules/src/ml-depth-pro\nexceptiongroup==1.3.2\nexecuting==2.3.0\nfastjsonschema==2.22.3\nfilelock==4.1.0\nflask==3.1.3\nfonttools==4.65.0\nfsspec==2026.9.0\nhf-xet==1.8.0\nhuggingface-hub==0.36.2\nidna==3.20\nimportlib-metadata==9.0.1\nipython==8.39.0\nipywidgets==8.1.9\nitsdangerous==2.2.0\njanus==2.0.0\njedi==0.20.1\njinja2==3.1.6\njoblib==1.6.0\njsonschema==4.26.0\njsonschema-specifications==2025.9.1\njupyter-core==5.9.1\njupyterlab-widgets==3.0.17\nkiwisolver==1.5.1\nmarkupsafe==3.0.3\nmatplotlib==3.10.9\nmatplotlib-inline==0.2.2\nmpmath==1.3.0\nnarwhals==2.30.0\nnbformat==5.11.1\nnest-asyncio==1.6.0\nnetworkx==3.4.2\nnumpy==1.26.4\nnvidia-cublas-cu12==12.1.3.1\nnvidia-cuda-cupti-cu12==12.1.105\nnvidia-cuda-nvrtc-cu12==12.1.105\nnvidia-cuda-runtime-cu12==12.1.105\nnvidia-cudnn-cu12==9.1.0.70\nnvidia-cufft-cu12==11.0.2.54\nnvidia-curand-cu12==10.3.2.106\nnvidia-cusolver-cu12==11.4.5.107\nnvidia-cusparse-cu12==12.1.0.106\nnvidia-nccl-cu12==2.20.5\nnvidia-nvjitlink-cu12==12.9.86\nnvidia-nvtx-cu12==12.1.105\nopen3d==0.18.0\nopencv-python==4.10.0.84\npackaging==26.4\npandas==2.3.3\nparso==0.8.7\npexpect==4.9.0\npillow==12.3.0\npillow-heif==1.8.1\nplatformdirs==4.12.4\nplotly==7.2.0\nprompt-toolkit==3.0.53\npsutil==7.2.2\nptyprocess==0.7.0\npure-eval==0.2.4\npyarrow==25.0.1\npycocotools==2.0.11\npydantic==2.14.4\npydantic-core==2.50.5\npydeprecate==0.15.0\npyglet==1.5.27\npygments==2.21.0\npyparsing==3.3.3\npyquaternion==0.9.9\npython-box==7.4.1\npython-dateutil==3.0.0\npytz==2026.6\npyyaml==6.0.4\nqwen-vl-utils==0.0.10\nreferencing==0.37.0\nregex==2026.9.29\nrequests==2.34.2\nretrying==1.4.2\nrpds-py==0.30.0\nsafetensors==0.8.0\nscikit-learn==1.7.2\nscipy==1.15.3\nsegment-anything @ git+https://github.com/facebookresearch/segment-anything.git@dca509fe793f601edb92606367a655c15ac00fdf\nsetuptools==84.2.1\nsix==1.17.0\nstack-data==0.6.3\nsupervision==0.32.3\nsympy==1.14.0\nthreadpoolctl==3.8.0\ntimm==1.0.31\ntokenizers==0.21.4\ntomli==2.5.0\ntorch==2.4.1+cu121\ntorchvision==0.19.1+cu121\ntqdm==4.70.1\ntraitlets==5.16.1\ntransformers==4.51.3\ntrimesh==4.7.4\ntriton==3.0.0\ntyping-extensions==4.16.0\ntyping-inspection==0.4.5\ntzdata==2026.6\nurllib3==2.8.0\nwcwidth==0.9.5\nwerkzeug==3.1.9\nwidgetsnbextension==4.0.16\nyapf==0.43.0\nzipp==4.1.2\n",
+  "projection": {
+    "1": {
+      "projected_t4_hours_incl_smoke": 2.8512574551502863,
+      "within_4h_cap": true
+    },
+    "2": {
+      "projected_t4_hours_incl_smoke": 2.944817313816812,
+      "within_4h_cap": true
+    },
+    "3": {
+      "projected_t4_hours_incl_smoke": 3.0383771724833384,
+      "within_4h_cap": true
+    }
+  },
+  "sessions": [
+    {
+      "accelerate": "1.6.0",
+      "cuda": "12.1",
+      "cuda_available": true,
+      "gpu": "Tesla T4",
+      "import_check": "from transformers import BertModel, Qwen2_5_VLForConditionalGeneration: ok",
+      "items_s": 626.4623234272003,
+      "n_items": 44,
+      "n_shards": null,
+      "n_sympl_run": 20,
+      "python": "3.10.22",
+      "setup_s": 336.8154911994934,
+      "shard": null,
+      "smoke": true,
+      "status": "complete",
+      "sympl_mean_s": 15.705666315555572,
+      "sys_prefix": "/kaggle/temp/ic022/venv",
+      "t0": 1796149289.7685409,
+      "timing_mean_by_category_s": {
+        "multi_object_facing": {
+          "b1": 6.212858140468597,
+          "b6": 0.8793070912361145,
+          "depth": 1.0399405360221863,
+          "detection": 3.1838643550872803,
+          "image": 0.019499778747558594,
+          "orientation": 0.23123764991760254
+        },
+        "multi_object_parallel": {
+          "b1": 6.104266285896301,
+          "b6": 1.7183215618133545,
+          "detection": 2.017514646053314,
+          "image": 0.010029375553131104,
+          "orientation": 0.4845212697982788
+        },
+        "multi_object_same_direction": {
+          "b1": 5.909593462944031,
+          "b6": 1.786429226398468,
+          "detection": 1.9689478874206543,
+          "image": 0.008517026901245117,
+          "orientation": 0.4779834747314453
+        },
+        "orientation_in_front_of": {
+          "b1": 6.086169004440308,
+          "b6": 0.8476272225379944,
+          "depth": 1.116395890712738,
+          "detection": 1.9796778559684753,
+          "image": 0.01023012399673462,
+          "orientation": 0.2375500202178955
+        },
+        "orientation_on_the_left": {
+          "b1": 6.1854658126831055,
+          "b6": 0.9394574761390686,
+          "depth": 1.1162691712379456,
+          "detection": 1.9781771898269653,
+          "image": 0.009895741939544678,
+          "orientation": 0.2446027398109436
+        },
+        "orientation_viewpoint": {
+          "b1": 6.115932106971741,
+          "b6": 0.8557129502296448,
+          "depth": 1.114089548587799,
+          "detection": 1.0083979368209839,
+          "image": 0.00909280776977539,
+          "orientation": 0.23700183629989624
+        },
+        "person_relative_direction": {
+          "b1": 0.47139575481414797,
+          "b6": 0.8126819133758545,
+          "depth": 1.0951281785964966,
+          "detection": 0.3685987234115601,
+          "image": 0.006349408626556396,
+          "orientation": 0.2721028208732605
+        }
+      },
+      "torch": "2.4.1+cu121",
+      "transformers": "4.51.3",
+      "v6_s": 59.9698383808136,
+      "wall_s": 1023.251473903656
+    }
+  ],
+  "study": "IC022c",
+  "v6": {
+    "ids": [
+      "10OCXVKK",
+      "150D449C",
+      "2J6T05K1",
+      "2L63ZFT2",
+      "3QLO3E7Z",
+      "4FEU97NM",
+      "5K62GFXX",
+      "5KRYFLWK",
+      "6HX2K9C0",
+      "6J1TSI6P"
+    ],
+    "replies": {
+      "10OCXVKK": "!!!!!!!!!!!!!!!!",
+      "150D449C": "!!!!!!!!!!!!!!!!",
+      "2J6T05K1": "A.",
+      "2L63ZFT2": "!!!!!!!!!!!!!!!!",
+      "3QLO3E7Z": "A",
+      "4FEU97NM": "!!!!!!!!!!!!!!!!",
+      "5K62GFXX": "!!!!!!!!!!!!!!!!",
+      "5KRYFLWK": "A.",
+      "6HX2K9C0": "A.",
+      "6J1TSI6P": "!!!!!!!!!!!!!!!!"
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "G0": {
+    "pass": true,
+    "recorded": {
+      "G0a_sympl": {
+        "min": 10,
+        "n": 20,
+        "parseable": 18,
+        "pass": true,
+        "required_n": 20
+      },
+      "G0b_viewspatial": {
+        "expert_ok": 20,
+        "min": 14,
+        "n": 20,
+        "pass": true,
+        "required_n": 20
+      },
+      "pass": true
+    },
+    "recount": {
+      "G0a_sympl": {
+        "min": 10,
+        "n": 20,
+        "parseable": 18,
+        "pass": true,
+        "required_n": 20
+      },
+      "G0b_viewspatial": {
+        "expert_ok": 20,
+        "min": 14,
+        "n": 20,
+        "pass": true,
+        "required_n": 20
+      },
+      "pass": true
+    }
+  },
+  "V1": {
+    "inputs_ok": true,
+    "limit": 10,
+    "missing_images": 0,
+    "pass": true
+  },
+  "V4": {
+    "expert_ok": 1012,
+    "fraction": 1.0,
+    "fraction_per_source": {
+      "S": 1.0,
+      "V": 1.0
+    },
+    "pass": true
+  },
+  "V5": {
+    "expert_ok": 1012,
+    "fraction": 0.44664031620553357,
+    "non_unanimous": 452,
+    "pass": true
+  },
+  "V6": {
+    "compared": 10,
+    "identical": 10,
+    "ids": [
+      "10OCXVKK",
+      "150D449C",
+      "2J6T05K1",
+      "2L63ZFT2",
+      "3QLO3E7Z",
+      "4FEU97NM",
+      "5K62GFXX",
+      "5KRYFLWK",
+      "6HX2K9C0",
+      "6J1TSI6P"
+    ],
+    "pass": true
+  },
+  "V7": {
+    "fraction": 0.6578947368421053,
+    "mapped_items": 190,
+    "parseable": 125,
+    "pass": true
+  },
+  "V8": {
+    "all_complete": true,
+    "pass": true,
+    "shard_sessions": 1,
+    "smoke_sessions": 1,
+    "t4_hours": 3.0244979183541405
+  },
+  "all_items_present": true,
+  "cache_sha256": {
+    "perception.jsonl": "0acefafae511eeadc7942a7f87517da6e088805a73fe3b30b19f24b4ead29946",
+    "run_meta.json": "59bddc18ff1de66ff637b2d9c667041005d0ad002f984688d8086c4bd6dab934",
+    "smoke_perception.jsonl": "8e755690661420e5a3cc48e3d2b979963e70ffca8b62ea5b1f1b1551a9588b47",
+    "smoke_run_meta.json": "2ea47265c83e42a6bca1e56e0fb81a8a5421e15b6f1e77380fc7981fad03b2f0"
+  },
+  "cache_sha256_ok": true,
+  "image_sources": {
+    "tsv": 378,
+    "zip": 634
+  },
+  "inputs": {
+    "counts_ok": true,
+    "files": {
+      "ic022b/prompts.json": "e7e6340929c97f1328f21b8ad214288a8800e5b69b020b16fe68c9b71b383219",
+      "ic022b/sympl_mapping.json": "4acbf2fd39e16bb4c0422b29c8e354e0b903c7e998b5d1d9b80199f431d551f4",
+      "ic022c/exclusions.csv": "b98181455505afbc1fa3b4d4be8f7bf8ff51637ee14433e8e3f95bdd3722e7cc",
+      "ic022c/fixed_choices.json": "95b5983ae2bff23e9dc2bc7a24e1a89ad1d69799f4bb68cc15af86ea81164d2d",
+      "ic022c/split.csv": "f53b13a8f9dec045c536b570d42b33f41dcb2c2f19a851a231a66e1d04b2f184"
+    },
+    "files_ok": true,
+    "metadata_sha_ok": true,
+    "n_clusters": 758,
+    "n_total": 1012,
+    "ok": true,
+    "per_category": {
+      "multi_object_facing": 76,
+      "multi_object_parallel": 62,
+      "multi_object_same_direction": 76,
+      "orientation_in_front_of": 54,
+      "orientation_on_the_left": 60,
+      "orientation_viewpoint": 50,
+      "person_relative_direction": 634
+    },
+    "per_source": {
+      "S": 378,
+      "V": 634
+    },
+    "s_parquet_sha256": "1a388e6146f631616d8c49d8f6713e51a27c61020e151b53b15d6a71d973e243",
+    "v_json_sha256": "c0c5eb689864496bf8ef350969d9ba9e97e0663c5c3c84005d52a06601a01e8c"
+  },
+  "label_free_pass": true,
+  "prereg_ok": true,
+  "records": 1012
+}
